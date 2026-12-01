@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 
 from wr_breaking_route_metrics import (YD_TO_M,threshold_periods,average_window,
-    whole_route_metrics,turn_metrics,extract_route,add_high_velocity,angle_delta)
+    whole_route_metrics,turn_metrics,extract_route,add_high_velocity,angle_delta,
+    braking_led_cut_onset,heading_turn_metrics,TURN_DEFINITION)
 
 
 def track(direction='right',throw_at=45,already_moving=False):
@@ -110,6 +111,87 @@ class FormulaTests(unittest.TestCase):
 
     def test_angle_wraparound(self):
         self.assertAlmostEqual(float(angle_delta(179,-179)),2.)
+
+    def test_braking_led_onset_includes_mild_slowing_before_braking_core(self):
+        t=np.arange(6,dtype=float)
+        s=np.array([1.,3.,2.,1.,2.,4.])
+        r=braking_led_cut_onset(t,s,np.gradient(s,t),1.9,2.5)
+        self.assertAlmostEqual(r['braking_led_turn_start_s'],4/3)
+        self.assertAlmostEqual(r['slowing_end_s'],3.)
+        self.assertLess(r['braking_led_turn_start_s'],1.9)
+
+    def test_braking_led_onset_does_not_invent_slowing_for_accelerating_cut(self):
+        t=np.arange(6,dtype=float);s=1.+t
+        r=braking_led_cut_onset(t,s,np.gradient(s,t))
+        self.assertTrue(np.isnan(r['braking_led_turn_start_s']))
+        self.assertEqual(r['braking_onset_status'],'no_associated_braking_measurement')
+
+    def test_braking_led_onset_excludes_preceding_constant_speed_plateau(self):
+        t=np.arange(7,dtype=float);s=np.array([3.,3.,3.,2.,1.,2.,3.])
+        r=braking_led_cut_onset(t,s,np.gradient(s,t),2.5,3.5)
+        self.assertAlmostEqual(r['braking_led_turn_start_s'],1.)
+        self.assertEqual(r['braking_onset_status'],'observed_braking_led_onset')
+
+    def test_braking_led_onset_flags_left_and_right_censoring(self):
+        t=np.arange(5,dtype=float)
+        s=np.array([5.,4.,3.,4.,5.])
+        r=braking_led_cut_onset(t,s,np.gradient(s,t),.5,1.5)
+        self.assertTrue(np.isnan(r['braking_led_turn_start_s']))
+        self.assertEqual(r['braking_onset_status'],'slowing_already_underway_at_window_start')
+        s=np.array([1.,3.,2.,1.,0.])
+        r=braking_led_cut_onset(t,s,np.gradient(s,t),2.,3.)
+        self.assertTrue(np.isfinite(r['braking_led_turn_start_s']))
+        self.assertTrue(np.isnan(r['slowing_end_s']))
+        self.assertEqual(r['braking_onset_status'],'observed_onset_slowing_continues_at_throw')
+
+    def test_primary_features_begin_at_braking_and_preserve_directional_exit(self):
+        t=np.arange(61)/10
+        xy=np.column_stack([np.minimum(t*3,6),np.maximum(t-2,0)*3])
+        s=np.where(t<1,2+4*t,np.where(t<2.3,6-2*(t-1),3.4+3*(t-2.3)))
+        accel=np.gradient(s,t)
+        old=heading_turn_metrics(t,xy,s,accel,0.)
+        r=turn_metrics(t,xy,s,accel,0.)
+        self.assertEqual(r['turn_definition'],TURN_DEFINITION)
+        self.assertLess(r['turn_start_s'],r['heading_turn_start_s'])
+        self.assertEqual(r['heading_turn_start_s'],old['turn_start_s'])
+        self.assertEqual(r['turn_end_s'],old['turn_end_s'])
+        self.assertAlmostEqual(r['turn_duration_s'],r['turn_end_s']-r['turn_start_s'])
+        self.assertAlmostEqual(r['entry_speed_mps'],average_window(t,s,r['turn_start_s']-.3,r['turn_start_s']))
+        self.assertEqual(r['heading_entry_speed_mps'],old['entry_speed_mps'])
+        self.assertNotAlmostEqual(r['entry_speed_mps'],old['entry_speed_mps'])
+        self.assertEqual(r['heading_speed_retention_pct'],old['speed_retention_pct'])
+        self.assertNotAlmostEqual(r['speed_retention_pct'],old['speed_retention_pct'])
+        for field in ['exit_speed_mps','cut_angle_deg','braking_duration_s',
+                      'braking_speed_loss_mps','average_braking_intensity_mps2']:
+            self.assertEqual(r[field],old[field])
+
+    def test_no_braking_onset_does_not_fall_back_to_heading_start(self):
+        t=np.arange(61)/10
+        xy=np.column_stack([np.minimum(t*3,6),np.maximum(t-2,0)*3])
+        r=turn_metrics(t,xy,np.full(len(t),6.),np.zeros(len(t)),0.)
+        self.assertTrue(np.isfinite(r['heading_turn_start_s']))
+        self.assertTrue(np.isfinite(r['turn_end_s']))
+        self.assertTrue(np.isfinite(r['exit_speed_mps']))
+        for field in ['turn_start_s','turn_duration_s','entry_speed_mps','speed_retention_pct']:
+            self.assertTrue(np.isnan(r[field]))
+        self.assertEqual(r['turn_phase_status'],'braking_onset_unavailable')
+
+    def test_missing_pre_braking_speed_window_does_not_erase_turn_duration(self):
+        t=np.arange(41)/10
+        xy=np.column_stack([np.minimum(t*3,2.4),np.maximum(t-.8,0)*3])
+        s=5-2*np.clip(t-.2,0,.8)+np.maximum(t-1,0)
+        r=turn_metrics(t,xy,s,np.gradient(s,t),0.)
+        self.assertTrue(np.isfinite(r['turn_duration_s']))
+        self.assertTrue(np.isfinite(r['exit_speed_mps']))
+        self.assertTrue(np.isnan(r['entry_speed_mps']))
+        self.assertTrue(np.isnan(r['speed_retention_pct']))
+        self.assertEqual(r['entry_speed_status'],'incomplete_pre_braking_speed_window')
+
+    def test_invalid_track_still_exports_definition_and_availability_fields(self):
+        r,_=extract_route(track().iloc[:0],'right')
+        self.assertEqual(r['turn_definition'],TURN_DEFINITION)
+        self.assertEqual(r['turn_phase_status'],'heading_phase_unavailable')
+        self.assertTrue(np.isnan(r['heading_entry_speed_mps']))
 
     def test_clean_turn_has_single_turn_quality_flag(self):
         r,_=extract_route(track(already_moving=True),'right')

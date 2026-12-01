@@ -6,6 +6,7 @@ windows stop at the throw; incomplete phases remain missing with reason flags.
 """
 import argparse
 from pathlib import Path
+import shutil
 
 import numpy as np
 import pandas as pd
@@ -15,6 +16,8 @@ SOURCE = ROOT / 'nfl-big-data-bowl-2027'
 KEY = ['game_id','play_id','nfl_id']
 ROUTES = ['IN','SLANT','ANGLE','POST','OUT','CORNER']
 YD_TO_M = .9144
+TURN_DEFINITION = 'braking_led_onset_heading_exit_v2'
+REVISED_METRICS = ['entry_speed_mps', 'turn_duration_s', 'speed_retention_pct']
 METRICS = [
     'maximum_velocity_mps','time_to_5_mps_s','first_second_acceleration_mps2',
     'high_velocity_effort_count','high_velocity_duration_s',
@@ -119,7 +122,37 @@ def sustained_start(t,mask,start=0.,duration=.2):
     return None
 
 
-def turn_metrics(t,xy,s,accel,onset):
+def braking_led_cut_onset(t,s,accel,brake_start=np.nan,brake_end=np.nan):
+    """Expand a selected brake to its full slowing episode.
+
+    Existing heading-based turn detection supplies the associated braking core.
+    That core uses acceleration <= -1 m/s^2. Cut preparation starts earlier,
+    at the zero crossing into its containing sustained negative-acceleration
+    episode (>=0.2 s), and stops slowing at the opposite zero crossing.
+    No onset is inferred for cuts without a selected brake. No post-throw
+    samples are used. The directional exit is measured independently.
+    """
+    result=dict(braking_led_turn_start_s=np.nan,slowing_end_s=np.nan,
+                braking_onset_status='no_associated_braking_measurement')
+    if not np.isfinite(brake_start) or not np.isfinite(brake_end):
+        return result
+    # Strictly negative to numerical tolerance: a preceding constant-speed
+    # plateau is not part of the slowing episode.
+    for a,b in threshold_periods(t,accel,-1e-9,above=False):
+        if b-a<.2-1e-9 or a>brake_start+1e-9 or b<brake_end-1e-9:
+            continue
+        if np.interp(a,t,s)<=np.interp(b,t,s):
+            continue
+        if a<=t[0]+1e-9:
+            return result|dict(braking_onset_status='slowing_already_underway_at_window_start')
+        return result|dict(braking_led_turn_start_s=float(a),
+            slowing_end_s=(float(b) if b<t[-1]-1e-9 else np.nan),
+            braking_onset_status=('observed_braking_led_onset' if b<t[-1]-1e-9
+                                  else 'observed_onset_slowing_continues_at_throw'))
+    return result|dict(braking_onset_status='associated_brake_not_in_sustained_slowing_episode')
+
+
+def heading_turn_metrics(t,xy,s,accel,onset):
     """Provisional entry/exit phase detection; PDF formulas follow the phases.
 
     Entry reference = first 0.4 s after observed/left-censored movement onset;
@@ -210,8 +243,75 @@ def turn_metrics(t,xy,s,accel,onset):
     return result
 
 
+def turn_metadata():
+    """Explicit phase and availability fields, including for invalid tracks."""
+    return dict(turn_definition=TURN_DEFINITION,
+        heading_turn_start_s=np.nan,heading_turn_end_s=np.nan,
+        heading_entry_speed_mps=np.nan,heading_turn_duration_s=np.nan,
+        heading_speed_retention_pct=np.nan,
+        braking_led_turn_start_s=np.nan,slowing_end_s=np.nan,
+        braking_onset_status='no_associated_braking_measurement',
+        turn_start_s=np.nan,turn_end_s=np.nan,
+        turn_phase_status='heading_phase_unavailable',
+        entry_speed_status='turn_start_unavailable',
+        speed_retention_status='turn_start_unavailable')
+
+
+def turn_metrics(t,xy,s,accel,onset):
+    """Braking-led turn start with the original, independent directional exit.
+
+    The heading detector and its associated strong-braking core are unchanged.
+    Preserve the old phase and affected values as heading_* diagnostics. Begin
+    the primary turn at the full slowing episode containing that core. Compute
+    entry speed over the preceding 0.3 s, duration to the directional exit, and
+    retention over the revised interval. Missing entry/retention do not erase
+    a measured duration, exit speed, angle, or braking-core measurements.
+    """
+    heading=heading_turn_metrics(t,xy,s,accel,onset)
+    result=turn_metadata()|heading
+    for field in ['turn_start_s','turn_end_s',*REVISED_METRICS]:
+        result[f'heading_{field}']=heading.get(field,np.nan)
+    result |= braking_led_cut_onset(t,s,accel,
+        heading.get('braking_start_s',np.nan),heading.get('braking_end_s',np.nan))
+    for field in REVISED_METRICS:
+        result[field]=np.nan
+    result['turn_start_s']=result['braking_led_turn_start_s']
+    start,end=result['turn_start_s'],result['turn_end_s']
+    if not np.isfinite(end):
+        return result
+    if not np.isfinite(start):
+        result['turn_phase_status']='braking_onset_unavailable'
+        return result
+    if end<=start+1e-9:
+        result['turn_phase_status']='no_positive_braking_led_turn_interval'
+        return result
+    result |= dict(turn_duration_s=float(end-start),
+                   turn_phase_status='automated_braking_led_unreviewed')
+    entry=average_window(t,s,start-.3,start)
+    result['entry_speed_mps']=entry
+    result['entry_speed_status']=('observed' if np.isfinite(entry)
+                                  else 'incomplete_pre_braking_speed_window')
+    if not np.isfinite(entry) or entry<=0:
+        result['speed_retention_status']='entry_speed_unavailable_or_nonpositive'
+        return result
+    if end-start<.2-1e-9:
+        result['speed_retention_status']='turn_shorter_than_retention_window'
+        return result
+    starts=np.unique(np.r_[start,t[(t>=start)&(t<=end-.2+1e-9)],end-.2])
+    means=[average_window(t,s,u,u+.2) for u in starts
+           if u>=start-1e-9 and u+.2<=end+1e-9]
+    means=[value for value in means if np.isfinite(value)]
+    if not means:
+        result['speed_retention_status']='no_complete_retention_window'
+        return result
+    result['speed_retention_pct']=float(100*min(means)/entry)
+    result['speed_retention_status']='observed'
+    return result
+
+
 def extract_route(g,direction):
     result={m:np.nan for m in METRICS}
+    result |= turn_metadata()
     result |= dict(measurement_status='missing_player_tracking',
                    cut_measurement_status='tracking_unavailable',
                    braking_measurement_status='cut_unavailable',cut_side='unresolved',
@@ -343,6 +443,9 @@ def summaries(routes):
             rows.append(dict(route_ran=label,season=season,n_routes=len(g),n_players=g.nfl_id.nunique(),
                 n_tracking_metrics=int(g.maximum_velocity_mps.notna().sum()),
                 n_cut_metrics=int(g.cut_angle_deg.notna().sum()),
+                n_braking_led_turn_durations=int(g.turn_duration_s.notna().sum()),
+                n_braking_led_entry_speeds=int(g.entry_speed_mps.notna().sum()),
+                n_braking_led_speed_retention=int(g.speed_retention_pct.notna().sum()),
                 n_braking_metrics=int(g.braking_duration_s.notna().sum()),
                 n_observed_separation=int(g.has_observed_separation.sum()),
                 n_regular_nonnullified_wr_alignment=int(g.is_regular_nonnullified_wr_alignment.sum())))
@@ -351,6 +454,9 @@ def summaries(routes):
     player=routes.groupby(['nfl_id','display_name','draft_year'],as_index=False).agg(
         n_routes=('route_ran','size'),n_seasons=('season','nunique'),
         n_routes_with_tracking=('maximum_velocity_mps','count'),n_routes_with_cut=('cut_angle_deg','count'),
+        n_routes_with_braking_led_turn=('turn_duration_s','count'),
+        n_routes_with_braking_led_entry_speed=('entry_speed_mps','count'),
+        n_routes_with_braking_led_speed_retention=('speed_retention_pct','count'),
         n_routes_with_separation=('has_observed_separation','sum'))
     q=routes.loc[routes.maximum_velocity_mps.notna() & routes.has_observed_separation]
     player['n_metric_and_separation_routes']=player.nfl_id.map(q.groupby('nfl_id').size()).fillna(0).astype(int)
@@ -358,9 +464,15 @@ def summaries(routes):
     player['n_cut_and_separation_routes']=player.nfl_id.map(cut.groupby('nfl_id').size()).fillna(0).astype(int)
     single=cut.loc[cut.cut_quality_flag.eq('single_net_turn_candidate_unreviewed')]
     player['n_single_turn_and_separation_routes']=player.nfl_id.map(single.groupby('nfl_id').size()).fillna(0).astype(int)
+    revised=routes.loc[routes.turn_duration_s.notna() & routes.has_observed_separation]
+    player['n_braking_led_turn_and_separation_routes']=player.nfl_id.map(revised.groupby('nfl_id').size()).fillna(0).astype(int)
+    revised_single=revised.loc[revised.cut_quality_flag.eq('single_net_turn_candidate_unreviewed')]
+    player['n_single_braking_led_turn_and_separation_routes']=player.nfl_id.map(revised_single.groupby('nfl_id').size()).fillna(0).astype(int)
     for n in (10,20):
         player[f'eligible_{n}_pooled_routes']=player.n_metric_and_separation_routes.ge(n)
         player[f'eligible_{n}_single_turn_routes']=player.n_single_turn_and_separation_routes.ge(n)
+        player[f'eligible_{n}_braking_led_turn_routes']=player.n_braking_led_turn_and_separation_routes.ge(n)
+        player[f'eligible_{n}_single_braking_led_turn_routes']=player.n_single_braking_led_turn_and_separation_routes.ge(n)
     pooled=routes.groupby('nfl_id')[METRICS].median().add_suffix('__pooled_median')
     counts_pooled=routes.groupby('nfl_id')[METRICS].count().add_suffix('__valid_routes')
     player=player.merge(pooled,on='nfl_id',validate='one_to_one').merge(counts_pooled,on='nfl_id',validate='one_to_one')
@@ -383,20 +495,41 @@ def dictionary():
         'Number of signed acceleration <=-3.5 m/s^2 periods lasting strictly >0.3 s.',
         'All elapsed time with signed acceleration >=3.5 m/s^2.',
         'All elapsed time with signed acceleration <=-3.5 m/s^2.',
-        'Time-weighted mean speed in full 0.3 s immediately before automated turn start.',
-        'Time-weighted mean speed in full 0.3 s immediately after automated turn end.',
+        'Time-weighted mean speed in full 0.3 s immediately before braking-led turn start; missing without observed onset or full window.',
+        'Time-weighted mean speed in full 0.3 s immediately after independently measured heading-based turn end.',
         'Duration of selected <=-1 m/s^2 period lasting >=0.2 s near selected turn.',
         'Positive selected braking speed loss divided by braking duration.',
         'Speed at selected braking-period start minus speed at end.',
         'Smaller angle between stable entry and exit travel directions; automated phases require >=20 degrees.',
-        'Sustained exit-alignment time minus sustained entry-departure time.',
-        'Lowest full sampled 0.2 s mean speed during turn / entry speed *100; not exit/entry ratio.']
+        'Heading-based exit time minus onset of the sustained slowing episode containing the selected braking core; no heading-start fallback.',
+        'Lowest complete sampled 0.2 s mean speed between braking-led onset and heading exit / revised entry speed *100; missing when interval <0.2 s.']
     rows=[]
     for m,u,d in zip(METRICS,units,definitions):
         rows.append(dict(variable=m,unit=u,operational_definition=d,
-            relationship_to_pdf=('NFL_analogue_drill_reference_replaced' if m.startswith('high_velocity') else
+            relationship_to_pdf=('user_specified_braking_led_onset_v2' if m in REVISED_METRICS else
+                                 'NFL_analogue_drill_reference_replaced' if m.startswith('high_velocity') else
                                  'PDF_formula_with_documented_smoothing_and_phase_choices'),
             source_definition='wr_route_drills Definitions.pdf',
+            missing_value_policy='blank_is_unavailable_not_zero'))
+    for variable,unit,definition in [
+        ('turn_start_s','s','Braking-led onset, seconds after snap; same value as braking_led_turn_start_s.'),
+        ('turn_end_s','s','Independent heading-based exit, seconds after snap; same value as heading_turn_end_s.'),
+        ('braking_led_turn_start_s','s','Zero crossing into sustained negative acceleration (>=0.2 s) containing the selected <=-1 m/s^2 braking core; no inferred onset if slowing is underway at snap.'),
+        ('slowing_end_s','s','End of the containing slowing episode; missing if slowing continues at the throw. This is not the directional turn end.'),
+        ('heading_turn_start_s','s','Original >=15-degree sustained departure from entry heading.'),
+        ('heading_turn_end_s','s','Original sustained alignment with exit heading.'),
+        ('heading_entry_speed_mps','m/s','Original mean speed in 0.3 s before heading-based departure, retained for audit.'),
+        ('heading_turn_duration_s','s','Original heading-based exit minus departure, retained for audit.'),
+        ('heading_speed_retention_pct','percent','Original minimum 0.2 s speed / original entry speed over the heading-based interval, retained for audit.'),
+        ('turn_definition','category',TURN_DEFINITION),
+        ('turn_phase_status','category','Availability reason for revised duration; independent of heading geometry and entry/retention availability.'),
+        ('braking_onset_status','category','Availability or censoring reason for braking-led onset.'),
+        ('entry_speed_status','category','Availability reason for the full pre-braking entry-speed window.'),
+        ('speed_retention_status','category','Availability reason for retention using the revised interval and entry speed.'),
+    ]:
+        rows.append(dict(variable=variable,unit=unit,operational_definition=definition,
+            relationship_to_pdf='documented_phase_definition_or_audit_field',
+            source_definition='WR manual review: braking-led onset',
             missing_value_policy='blank_is_unavailable_not_zero'))
     return pd.DataFrame(rows)
 
@@ -406,6 +539,18 @@ def write_report(routes,coverage,availability,players,references):
         'Source definition: /Users/duncanpark/Downloads/wr_route_drills Definitions.pdf (one-page feature table).',
         'Source data: player_play.csv, games.csv, combine_results.csv, players.csv, and game_tracking_2023/2024/2025.csv.',
         'Source files and previous OUT-only outputs are unchanged.','',
+        '## Turn-phase revision','',
+        f'Current definition: {TURN_DEFINITION}.',
+        'Turn preparation begins at the sustained speed decrease containing the selected braking core.',
+        'The directional exit remains independently measured by the original heading rule.',
+        'Entry speed, turn duration and speed retention use the revised start; original affected values',
+        'and directional boundaries remain in heading_* fields. Braking-core values, exit speed and',
+        'cut angle retain their prior definitions. No manual timings are hard-coded into extraction.',
+        'Missing braking onset does not fall back to a heading-based start. Feature-specific flags',
+        'distinguish unavailable onset, insufficient pre-braking data and short retention windows.',
+        'The supplied Combine drill summaries and percentile scores have not been recalculated:',
+        'their generating phase-extraction and percentile-aggregation code is absent from this checkout.',
+        'The revised NFL features must not be assumed to share identical phase definitions with those scores.','',
         '## Population and pooling','',
         f'{len(routes):,} player/game/play rows for {routes.nfl_id.nunique()} players in the Combine WR cohort.',
         'Requested source labels: IN, SLANT, ANGLE, POST, OUT, CORNER. All supplied seasons (2023-2025),',
@@ -417,11 +562,11 @@ def write_report(routes,coverage,availability,players,references):
         'Pooling preserves these fields; it does not assume that all route types or left/right cuts are equivalent.',
         'Flags identify rookie routes and regular-season non-nullified WR/slot routes for later sensitivity analyses.','',
         '## Source route counts','',
-        '| Route | All supplied seasons/types | Tracking speed metrics | Automated cut metrics |',
-        '| --- | ---: | ---: | ---: |']
+        '| Route | All supplied seasons/types | Tracking speed metrics | Heading geometry | Braking-led duration |',
+        '| --- | ---: | ---: | ---: | ---: |']
     for label in ROUTES:
         g=routes.loc[routes.route_ran.eq(label)]
-        lines.append(f'| {label} | {len(g):,} | {g.maximum_velocity_mps.notna().sum():,} | {g.cut_angle_deg.notna().sum():,} |')
+        lines.append(f'| {label} | {len(g):,} | {g.maximum_velocity_mps.notna().sum():,} | {g.cut_angle_deg.notna().sum():,} | {g.turn_duration_s.notna().sum():,} |')
     lines += ['',
         '## Time window, units and numerical choices','',
         'Movement is measured only from ball_snap to pass_forward. Missing/multiple events, missing tracks,',
@@ -445,9 +590,12 @@ def write_report(routes,coverage,availability,players,references):
         'Entry/exit references use first 0.4 s after movement onset and final 0.4 s before throw.',
         'Each displacement must cover >=0.3 m. Half-window headings must agree within 15 degrees.',
         'Require net heading change >=20 degrees; this noise guard permits shallower slants/posts.',
-        'Turn start = first >=15-degree departure from entry sustained 0.2 s; turn end = first alignment',
-        'within 10 degrees of exit sustained 0.2 s after departure. Local directions span centered 0.2 s.',
-        'Entry/exit speed requires full adjacent 0.3-second windows. Cut side uses signed cross-turn direction;',
+        'Heading-phase departure = first >=15-degree departure from entry sustained 0.2 s;',
+        'heading exit = first alignment within 10 degrees of exit sustained 0.2 s after departure.',
+        'Local directions span centered 0.2 s. These original boundaries remain in heading_turn_start_s/end_s.',
+        'Primary turn start is the braking-led onset described below; turn end remains the heading exit.',
+        'Entry speed uses the full 0.3 s before braking-led onset; exit speed uses 0.3 s after heading exit.',
+        'Each feature has its own availability flag. Cut side uses signed cross-turn direction;',
         'the offense coordinates rotate 180 degrees on leftward possessions, preserving left/right.',
         'cut_meets_60deg is a diagnostic, not an inclusion filter for these six pooled labels.',
         'The field-half inward/outward proxy is explicitly distinguished from the source route family.',
@@ -458,9 +606,18 @@ def write_report(routes,coverage,availability,players,references):
         'cut values are retained, not silently accepted as single-cut measurements. Single-turn coverage is',
         'reported separately. This quality flag is also unvalidated.',
         'Braking selects the largest speed loss among <=-1 m/s^2 periods lasting >=0.2 s near the cut:',
-        'start within turn_start-1 to turn_end, end within turn_start-0.5 to turn_end+0.5 seconds.',
+        'start within heading_turn_start-1 to heading_turn_end, end within',
+        'heading_turn_start-0.5 to heading_turn_end+0.5 seconds. The association rule is unchanged.',
         'A missing qualifying braking period remains missing rather than a zero-duration brake.',
-        'Speed retention uses the minimum complete frame-aligned 0.2-second mean during the turn.',
+        'Expand the selected braking core to its containing >=0.2 s negative-acceleration episode.',
+        'The zero crossing into slowing (numerical threshold -1e-9 m/s^2) defines braking-led turn onset.',
+        'A preceding constant-speed plateau is excluded. Onset already underway at snap remains missing.',
+        'slowing_end_s is separate from turn_end_s and remains missing if slowing continues at the throw.',
+        'No associated braking core means no braking-led start, duration, entry speed or retention.',
+        'Heading geometry and independent exit-speed/braking values remain available on those routes.',
+        'Turn duration = heading exit minus braking-led onset; no positive interval remains unavailable.',
+        'Speed retention uses the minimum complete sampled 0.2-second mean over this revised interval,',
+        'divided by revised entry speed. Intervals shorter than 0.2 s retain duration but not retention.',
         'No cap is imposed at 100 percent; a value above 100 can reflect acceleration through the turn.','',
         '## High-velocity reference adaptation','',
         'The PDF specifies drill/year reference speed. NFL observations have route labels rather than drills.',
@@ -482,6 +639,9 @@ def write_report(routes,coverage,availability,players,references):
         'pooled routes with maximum-speed measures and observed separation.',
         f'{players.eligible_10_single_turn_routes.sum()} players meet 10 and {players.eligible_20_single_turn_routes.sum()} meet 20',
         'single-net-turn candidates with separation. These thresholds describe coverage, not established reliability.',
+        'The preceding single-turn counts describe heading geometry, not revised-feature completeness.',
+        f'{players.eligible_10_braking_led_turn_routes.sum()} players meet 10 and {players.eligible_20_braking_led_turn_routes.sum()} meet 20',
+        'routes with braking-led duration and observed separation; per-feature counts remain separate.',
         'Whole-route speed coverage must not be mistaken for availability of every cut or braking feature.',
         'Player pooled medians include all available values, including flagged complex turns. Per-feature counts',
         'and the separate route/side/season medians allow explicit filtering before modeling.', '',
@@ -493,6 +653,7 @@ def write_report(routes,coverage,availability,players,references):
         '- data/wr_breaking_route_players.csv: pooled medians, per-feature counts, denominators and 10/20 indicators.',
         '- data/wr_breaking_route_player_season_medians.csv: route/side-specific medians and per-feature counts.',
         '- data/wr_breaking_route_velocity_references.csv: route/year high-speed references.',
+        '- data/wr_breaking_route*_heading_v1.csv: preserved original exports before this revision.',
         '- figures/wr_breaking_route_examples.png: optional selected path and speed/phase examples.','',
         'Missing values are not imputed. No association model, rankings or expected-separation predictions are fit.',
         'More routes are repeated observations on the same players; they do not increase the independent player count.',
@@ -511,7 +672,7 @@ def gallery(routes,traces):
     import matplotlib.pyplot as plt
     chosen=[]
     for label in ROUTES:
-        subset=routes.loc[routes.route_ran.eq(label)&routes.cut_angle_deg.notna()].sort_values(KEY)
+        subset=routes.loc[routes.route_ran.eq(label)&routes.turn_duration_s.notna()].sort_values(KEY)
         if subset.empty:
             subset=routes.loc[routes.route_ran.eq(label)&routes.maximum_velocity_mps.notna()].sort_values(KEY)
         if len(subset):
@@ -527,14 +688,16 @@ def gallery(routes,traces):
         ax.set_xlabel('Downfield from snap (yards)')
         ax.set_ylabel('Offense-relative left (yards)')
         sp.plot(t,s,color='#315f91')
+        if np.isfinite(r.get('heading_turn_start_s',np.nan)):
+            sp.axvspan(r.heading_turn_start_s,r.heading_turn_end_s,color='#eab308',alpha=.25,label='Heading phase')
         if np.isfinite(r.get('turn_start_s',np.nan)):
-            sp.axvspan(r.turn_start_s,r.turn_end_s,color='#eab308',alpha=.25,label='Automated turn')
+            sp.axvline(r.turn_start_s,color='#047857',linestyle='--',label='Braking-led turn start')
         if np.isfinite(r.get('braking_start_s',np.nan)):
             sp.axvspan(r.braking_start_s,r.braking_end_s,color='#dc2626',alpha=.15,label='Selected brake')
         sp.axhline(r.high_velocity_threshold_mps,color='.5',linestyle=':',label='NFL high-speed threshold')
         sp.set_xlabel('Seconds after snap')
         sp.set_ylabel('Smoothed speed (m/s)')
-        sp.set_title(f'{r.cut_measurement_status}\n{r.cut_quality_flag}',fontsize=9)
+        sp.set_title(f'{r.turn_phase_status}\n{r.cut_quality_flag}',fontsize=9)
         sp.legend(fontsize=7)
         ax.grid(alpha=.15);sp.grid(alpha=.15)
     fig.suptitle('All-season pooled breaking-route extraction: selected unreviewed examples\n'
@@ -557,6 +720,8 @@ def main():
             rows.append(dict(zip(KEY,key))|values)
             if trace is not None:
                 traces[key]=trace
+            if len(rows)%2000==0:
+                print(f'{len(rows):,} route measurements completed',flush=True)
     routes=routes.merge(pd.DataFrame(rows),on=KEY,validate='one_to_one')
     routes,references=add_high_velocity(routes,traces)
     routes['source_family_agrees_with_turn_proxy']=np.where(
@@ -565,6 +730,19 @@ def main():
     coverage,availability,players,medians=summaries(routes)
     out=ROOT/'data'
     out.mkdir(exist_ok=True)
+    previous=out/'wr_breaking_route_metrics.csv'
+    if previous.exists() and 'turn_definition' not in pd.read_csv(previous,nrows=0).columns:
+        for source in out.glob('wr_breaking_route*.csv'):
+            if source.stem.endswith('_heading_v1'):
+                continue
+            target=source.with_stem(source.stem+'_heading_v1')
+            if not target.exists():
+                shutil.copy2(source,target)
+        for source in [ROOT/'figures/wr_breaking_route_metrics.md',
+                       ROOT/'figures/wr_breaking_route_examples.png']:
+            target=source.with_stem(source.stem+'_heading_v1')
+            if source.exists() and not target.exists():
+                shutil.copy2(source,target)
     routes.to_csv(out/'wr_breaking_route_metrics.csv',index=False)
     references.to_csv(out/'wr_breaking_route_velocity_references.csv',index=False)
     coverage.to_csv(out/'wr_breaking_route_coverage.csv',index=False)
