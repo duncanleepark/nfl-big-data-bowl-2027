@@ -105,3 +105,89 @@ Player, qualifying-route, threshold-sample, and year-summary CSVs are exported
 under `data/wr_out_*`; raw Combine recording metadata is in
 `data/wr_speed_out_attempts.csv`. These are coverage-qualified samples pending
 movement-quality review, not fitted separation models.
+
+### Match OUT routes by break side
+
+Run `.venv/bin/python exploratory_scripts/wr_out_side_matching.py --features
+"/path/to/wr_route_drills.csv"` to join partner speed-out metrics to rookie NFL
+OUT routes with a tracked left break before the throw. Both Combine aliases
+describe left cuts; all 124 recordings support that direction geometrically.
+NFL tracking is rotated into the offense's direction, preserving left/right
+turn side. Right breaks and unresolved paths remain in the route audit.
+
+The NFL source has `OUT`, with no separate speed-out subtype. These remain
+unreviewed OUT-family candidates. The conservative pre-throw geometry rule
+produces 354 same-side observations for 61 players; 11 players meet 10 routes
+(158 observations) and 2 meet 20 (42 observations). Thresholds are recomputed
+after side matching, and sensitivity to the geometry rule is material.
+See [methods, exclusions and outputs](figures/wr_out_side_matching.md).
+Add `--review-gallery` to render selected paths with matplotlib.
+
+Direction/event-window checks:
+`python -m unittest discover -s exploratory_scripts -p test_wr_out_side_matching.py`.
+
+### Screen OUT candidates by change in heading
+
+Run `.venv/bin/python exploratory_scripts/wr_out_heading_classification.py
+--min-angle-change 60 --review-gallery` after the side-matching pipeline to
+apply an adjustable minimum change in path heading. Angles handle vertical
+segments without undefined slopes. The screen requires a downfield entry,
+a sustained approximately lateral exit, and an outward turn using the nearer
+sideline at snap as an explicit proxy. Left/right cuts remain distinct.
+
+This operates on existing NFL `OUT` labels and the snap-to-throw window.
+It does not establish a speed-out subtype. At the provisional 60-degree
+cutoff, 72 routes pass the geometry screen; 30 left matches have partner
+metrics and separation across 19 players. No player meets 10 matched routes.
+The script also exports sensitivity at 45 and 75 degrees. See
+[the rule and threshold results](figures/wr_out_heading_classification.md).
+Earlier side-based exports remain available for comparison.
+
+### Pool all available inward/outward WR routes and extract movement measures
+
+Run `.venv/bin/python exploratory_scripts/wr_breaking_route_metrics.py
+--review-gallery` to extract the 17 measures in the partner's route-drill
+definitions from NFL tracking. The pool retains every supplied `IN`, `SLANT`,
+`ANGLE`, `POST`, `OUT`, and `CORNER` observation for the Combine WR cohort:
+19,782 receiver-routes for 105 players across 2023–2025, including PRE/REG/POST
+and every alignment. `ANGLE` occurs for WRs aligned at RB/FB. Season, route,
+alignment, rookie status, target, coverage, cushion and separation remain
+explicit. The earlier OUT-specific 60-degree screen is not a pooling filter.
+
+Speed and acceleration measures are available for 17,203 routes, automated
+turn measures for 9,253, and braking measures for 2,991. Metrics stop at the
+throw; missing events and incomplete phases remain missing with reason flags.
+Of the automated turns, 1,023 have complex/reversing-path diagnostics. Movement
+onsets already underway at snap are flagged rather than assigned false start
+times. The high-speed reference uses an explicit NFL route/year analogue of
+the Combine drill/year definition.
+
+The main export is `data/wr_breaking_route_metrics.csv`, with dictionaries,
+coverage, high-speed references, pooled player medians, and route/side/season
+medians alongside it. See [definitions, choices and limitations](figures/wr_breaking_route_metrics.md)
+and [selected paths and phase windows](figures/wr_breaking_route_examples.png).
+These are provisional movement features, not fitted separation models.
+
+### Initial Combine score / NFL separation correlations
+
+Run `.venv/bin/python exploratory_scripts/wr_combine_separation_correlations.py
+--combine-scores "/path/to/wr_combined_route_metrics.csv"` to test the six
+supplied average-percentile scores against each receiver's median NFL
+separation at the throw. All available seasons, game types and alignments
+are primary. Each receiver contributes one observation; route counts qualify
+the sample and do not weight the correlation.
+
+The primary 10-route sample contains 96 receivers and 16,972 observed-separation
+routes. Turning quickness has the largest positive rank correlation (0.261;
+pointwise 95% player-bootstrap interval 0.069–0.438). Its permutation p-value
+is 0.01045, rising to 0.06270 after correcting across the six separation tests.
+None of the primary tests passes that correction. The export also preserves
+the planned 12-test family conservatively while the movement-transfer tests
+remain unrun. These are unadjusted associations, not prediction results.
+
+The script uses 5,000 paired player bootstraps and 99,999 random permutations,
+and repeats the tests at 20 routes and on regular-season, non-nullified WR/slot
+plays. See [results, methods and caveats](figures/wr_combine_separation_correlations.md),
+[scatterplots](figures/wr_combine_separation_scatterplots.png), and
+[route-count comparison](figures/wr_combine_separation_correlations.png).
+Results and joined-player audits are exported under `data/wr_combine_separation_*`.
