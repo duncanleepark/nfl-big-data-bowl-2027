@@ -1,0 +1,137 @@
+EARLY SPEED-GAIN TRACKING REVIEW
+
+24 fresh GO examples, 12 per domain. Raw plots were read and notes recorded before overlays.
+Ranges are approximate raw 1 m/s crossings, not physiological starts or film annotations.
+The sample is stratified and cannot estimate population-level measurement accuracy.
+
+Main observations: observable threshold crossings can occur after movement has already begun;
+NFL paths may curve or hesitate; early throws leave missing endpoints; a later restart is
+not substituted for a recording whose initial start is already underway. Example 7 had an
+early raw visual estimate; it remains unchanged and its overlay correction is separate.
+
+Examples 1-4: blind_01.png then overlay_01.png
+Examples 5-8: blind_02.png then overlay_02.png
+Examples 9-12: blind_03.png then overlay_03.png
+Examples 13-16: blind_04.png then overlay_04.png
+Examples 17-20: blind_05.png then overlay_05.png
+Examples 21-24: blind_06.png then overlay_06.png
+
+Example 1: combine, Tank Dell, 2023
+Raw judgment: clear_ramp
+Near-stationary initial samples, sustained acceleration, approximately straight early path.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 2: combine, Dominic Lovett, 2025
+Raw judgment: moving_below_threshold_at_start
+Speed is already rising at recording start; the threshold crossing is visible but actual movement onset is not.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 3: nfl, Demario Douglas, 2023
+Raw judgment: clear_ramp
+Near-stationary start and smooth acceleration; mild path curvature.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 4: nfl, Marvin Mims, 2023
+Raw judgment: curved_release_path
+Initially stationary; marked curvature develops during early running, unlike a straight sprint.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 5: combine, Cedric Tillman, 2023
+Raw judgment: moving_below_threshold_at_start
+Nonzero speed at recording start and a continuous ramp; actual launch precedes or is close to the recording edge.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 6: nfl, Keon Coleman, 2024
+Raw judgment: curved_release_path
+Sustained acceleration after near-rest; the path bends through the launch.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 7: combine, Marvin Mims, 2023
+Raw judgment: moving_below_threshold_at_start
+Nonzero speed at the recording edge; approximately straight acceleration.
+Overlay observation: Raw onset interval was estimated too early; overlay and reinspection of the curve support a threshold crossing around 0.5 s. Original raw interval retained.
+
+Example 8: nfl, Malik Washington, 2024
+Raw judgment: short_observation
+Already moving below threshold at snap; throw around 1.6 s limits observation.
+Overlay observation: The required feature endpoint occurs after the throw; unavailable measurement is appropriate.
+
+Example 9: nfl, Jaxon Smith-Njigba, 2023
+Raw judgment: curved_release_path
+A coherent acceleration ramp follows near-rest; path turns gradually.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 10: combine, Jadon Haselwood, 2023
+Raw judgment: moving_below_threshold_at_start
+Speed is nonzero at the recording edge; the crossing is visible but the earlier start is not.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 11: nfl, Jalen Coker, 2025
+Raw judgment: short_observation
+Speed peaks and falls before a throw around 1.7 s; full delayed measurement window is unlikely to fit.
+Overlay observation: The required feature endpoint occurs after the throw; unavailable measurement is appropriate.
+
+Example 12: combine, Isaac TeSlaa, 2025
+Raw judgment: moving_below_threshold_at_start
+Appreciable speed at recording start; a near-edge threshold crossing rather than an observed full launch.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 13: nfl, Dont'e Thornton, 2025
+Raw judgment: clear_ramp
+Sustained acceleration on a nearly straight path; throw near 2.1 s leaves little endpoint margin.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 14: nfl, Xavier Hutchinson, 2024
+Raw judgment: clear_ramp
+Acceleration begins near snap; modest path curvature and a later speed plateau.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 15: nfl, Trey Palmer, 2023
+Raw judgment: clear_ramp
+Starts near rest and accelerates strongly; broad path bend after the initial launch.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 16: combine, Lideatrick Griffin, 2024
+Raw judgment: moving_below_threshold_at_start
+Nonzero speed at the recording edge and smooth subsequent acceleration.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 17: combine, Ja'Corey Brooks, 2025
+Raw judgment: near_threshold_at_record_start
+Already moving at approximately 1 m/s at the first sample; threshold/onset classification may depend on smoothing.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 18: nfl, Troy Franklin, 2025
+Raw judgment: clear_ramp
+Near-stationary start and sustained acceleration along an almost straight path.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 19: combine, Jha'Quan Jackson, 2024
+Raw judgment: moving_below_threshold_at_start
+Moving at the recording edge; visible threshold crossing follows shortly afterward.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 20: combine, Jalin Hyatt, 2023
+Raw judgment: near_record_start_ramp
+Small nonzero initial speed followed by steady acceleration; exact physiological onset is uncertain.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 21: combine, Traeshon Holden, 2025
+Raw judgment: left_censored_then_restart
+Starts around 2 m/s, slows to near zero, then launches again after roughly 2 s. A later restart should not replace the missing first start.
+Overlay observation: The start is left-censored; the later clear restart is intentionally not substituted.
+
+Example 22: combine, Ricky Pearsall, 2024
+Raw judgment: near_threshold_at_record_start
+Speed is already near 1 m/s at the recording edge; smoothed onset could be left-censored.
+Overlay observation: The initial smoothed speed is already at threshold; left-censoring is conservative despite a raw value just below the threshold.
+
+Example 23: nfl, Isaiah Bond, 2025
+Raw judgment: hesitation_before_run
+Early rise to roughly 0.8 m/s, a brief flat section, then sustained acceleration and a large path bend.
+Overlay observation: Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+
+Example 24: nfl, Jayden Reed, 2023
+Raw judgment: left_censored_fast_motion
+Already near 6.6 m/s at snap; no launch is observed, despite later acceleration.
+Overlay observation: Fast movement is already underway at snap; left-censoring is appropriate.

@@ -1,0 +1,132 @@
+Benchmark raw Combine GO speed against the official 40 on held-out classes.
+
+Primary: median snap-to-throw maximum speed on >=10 regular-season NFL GO
+routes, all available seasons. Sensitivities: >=20 routes, rookie only, a fixed
+2.5-second window, body size and observed time available before the throw.
+These are exploratory comparisons, not a prospective or causal evaluation.
+
+
+Units: source yards/s converted to m/s with 0.9144.
+Speed: centered three-sample mean, truncated at measurement-window boundaries.
+Combine feature: median recording maximum, GO_ROUTE_RIGHT only; no partner scores.
+NFL: REG, non-nullified GO, WR/SLOT_WR, targets and non-targets; no separation filter.
+Fixed-window sensitivity: maximum from snap through 2.5 s, only if fully observed.
+One observation per receiver; median route maxima; no route-count weighting.
+All models use the same players with positive 40, GO speed, height and weight.
+Evaluation: leave one draft class out; fixed ridge=1; training-only standardization.
+Positive improvement = baseline MAE minus augmented MAE; higher is better.
+Intervals: 2,000 player bootstraps within draft class of fixed OOF errors.
+These intervals condition on fitted models and omit training-set uncertainty.
+Time-to-throw models use observed NFL context and are diagnostic, not scouting models.
+Rookie-only analysis reduces unequal exposure; season completeness is unverified.
+All-season outcomes overlap calendar years across draft classes; not a historical backtest.
+Sensitivity analyses are not independent replications or alternative primary tests.
+Windows, units and path labels have tracking diagnostics, not independent film validation.
+Reliability: NFL alternating chronological games, >=5 routes in each half.
+NFL game-half medians compare sets of routes; ICC is not single-route repeatability.
+Combine: first two valid chronological attempts; very few repeats.
+
+Combine recordings: 105, players: 98
+Combine statuses: {'observed': 105}
+NFL routes: 6673, players: 81
+NFL statuses: {'observed': 5934, 'nonunique_or_missing_snap_throw': 739}
+
+PRIMARY RESULT
+      scope               target  min_routes   baseline     augmented  players  routes  baseline_mae_mps  tracking_mae_mps  improvement_mps     low   high
+all_regular maximum_velocity_mps          10      forty      forty_go       57    4557            0.2739            0.2831          -0.0092 -0.0355 0.0183
+all_regular maximum_velocity_mps          10 forty_size forty_size_go       57    4557            0.2556            0.2710          -0.0154 -0.0328 0.0037
+all_regular maximum_velocity_mps          10 forty_time forty_time_go       57    4557            0.2602            0.2667          -0.0065 -0.0235 0.0100
+Primary players by draft class: {2023: 23, 2024: 21, 2025: 13}
+Primary players by Combine rep count: {1.0: 52, 2.0: 5}
+
+INTERPRETATION
+Raw GO speed is associated with NFL GO speed, but the primary added-value comparison does not improve.
+Rookie-only gains are suggestive; all comparison intervals include zero, including fixed-window and size/time controls.
+There is no established incremental predictive value beyond the official 40 in this benchmark.
+Combine peaks occur later and farther into the run than NFL pre-throw peaks; these are realized speeds, not matched maximum capacities.
+The fixed-window sensitivity limits NFL opportunity; it still uses full-recording Combine maximum speed.
+NFL paths retain the source GO label, including rounded paths, motion and adjustments; no geometric screen is applied.
+Only seven Combine repeat pairs exist, so reliability of the Combine trait remains uncertain.
+This benchmark does not test separation, receiving production, or whether all Combine tracking is uninformative.
+
+TRACKING QUALITY DIAGNOSTICS
+Combine: median coordinate/speed ratio=0.998; median peak time=4.40s; median displacement to peak=28.88m; peak at window edge=0.0%; already moving >=1 m/s at window start=2.9%
+NFL: median coordinate/speed ratio=0.989; median peak time=2.50s; median displacement to peak=9.97m; peak at window edge=65.0%; already moving >=1 m/s at window start=6.4%
+
+PRIMARY FOLDS
+      scope               target  min_routes         model  held_out_class  players  train_players  mae_mps  rmse_mps
+all_regular maximum_velocity_mps          10          mean            2023       23             34   0.2661    0.3347
+all_regular maximum_velocity_mps          10         forty            2023       23             34   0.2443    0.3041
+all_regular maximum_velocity_mps          10      forty_go            2023       23             34   0.2942    0.3382
+all_regular maximum_velocity_mps          10    forty_size            2023       23             34   0.2177    0.2779
+all_regular maximum_velocity_mps          10 forty_size_go            2023       23             34   0.2606    0.3140
+all_regular maximum_velocity_mps          10    forty_time            2023       23             34   0.2092    0.2619
+all_regular maximum_velocity_mps          10 forty_time_go            2023       23             34   0.2441    0.2907
+all_regular maximum_velocity_mps          10          mean            2024       21             36   0.2961    0.3642
+all_regular maximum_velocity_mps          10         forty            2024       21             36   0.2836    0.3470
+all_regular maximum_velocity_mps          10      forty_go            2024       21             36   0.2589    0.3465
+all_regular maximum_velocity_mps          10    forty_size            2024       21             36   0.2940    0.3726
+all_regular maximum_velocity_mps          10 forty_size_go            2024       21             36   0.2919    0.3617
+all_regular maximum_velocity_mps          10    forty_time            2024       21             36   0.2781    0.3280
+all_regular maximum_velocity_mps          10 forty_time_go            2024       21             36   0.2571    0.3176
+all_regular maximum_velocity_mps          10          mean            2025       13             44   0.3461    0.4684
+all_regular maximum_velocity_mps          10         forty            2025       13             44   0.3105    0.4617
+all_regular maximum_velocity_mps          10      forty_go            2025       13             44   0.3025    0.4483
+all_regular maximum_velocity_mps          10    forty_size            2025       13             44   0.2607    0.4147
+all_regular maximum_velocity_mps          10 forty_size_go            2025       13             44   0.2558    0.4068
+all_regular maximum_velocity_mps          10    forty_time            2025       13             44   0.3215    0.4316
+all_regular maximum_velocity_mps          10 forty_time_go            2025       13             44   0.3223    0.4331
+
+COMPARISONS
+      scope                          target  min_routes   baseline     augmented  players  routes  baseline_mae_mps  tracking_mae_mps  improvement_mps     low   high
+all_regular            maximum_velocity_mps          10      forty      forty_go       57    4557            0.2739            0.2831          -0.0092 -0.0355 0.0183
+all_regular            maximum_velocity_mps          10 forty_size forty_size_go       57    4557            0.2556            0.2710          -0.0154 -0.0328 0.0037
+all_regular            maximum_velocity_mps          10 forty_time forty_time_go       57    4557            0.2602            0.2667          -0.0065 -0.0235 0.0100
+all_regular            maximum_velocity_mps          20      forty      forty_go       51    4473            0.2546            0.2510           0.0036 -0.0140 0.0203
+all_regular            maximum_velocity_mps          20 forty_size forty_size_go       51    4473            0.2225            0.2226          -0.0001 -0.0076 0.0083
+all_regular            maximum_velocity_mps          20 forty_time forty_time_go       51    4473            0.2478            0.2450           0.0028 -0.0057 0.0115
+all_regular fixed_2_5s_maximum_velocity_mps          10      forty      forty_go       54    2703            0.2936            0.2928           0.0008 -0.0187 0.0193
+all_regular fixed_2_5s_maximum_velocity_mps          10 forty_size forty_size_go       54    2703            0.2840            0.2929          -0.0089 -0.0208 0.0032
+all_regular fixed_2_5s_maximum_velocity_mps          10 forty_time forty_time_go       54    2703            0.2953            0.2912           0.0042 -0.0145 0.0215
+all_regular fixed_2_5s_maximum_velocity_mps          20      forty      forty_go       43    2545            0.2917            0.2698           0.0218 -0.0067 0.0521
+all_regular fixed_2_5s_maximum_velocity_mps          20 forty_size forty_size_go       43    2545            0.2700            0.2656           0.0045 -0.0120 0.0223
+all_regular fixed_2_5s_maximum_velocity_mps          20 forty_time forty_time_go       43    2545            0.3029            0.2810           0.0219 -0.0089 0.0545
+     rookie            maximum_velocity_mps          10      forty      forty_go       50    2315            0.3135            0.2892           0.0243 -0.0164 0.0634
+     rookie            maximum_velocity_mps          10 forty_size forty_size_go       50    2315            0.2772            0.2683           0.0089 -0.0172 0.0344
+     rookie            maximum_velocity_mps          10 forty_time forty_time_go       50    2315            0.2848            0.2788           0.0060 -0.0209 0.0334
+     rookie            maximum_velocity_mps          20      forty      forty_go       42    2205            0.2996            0.2672           0.0324 -0.0044 0.0689
+     rookie            maximum_velocity_mps          20 forty_size forty_size_go       42    2205            0.2766            0.2659           0.0107 -0.0139 0.0341
+     rookie            maximum_velocity_mps          20 forty_time forty_time_go       42    2205            0.2850            0.2612           0.0238 -0.0029 0.0505
+     rookie fixed_2_5s_maximum_velocity_mps          10      forty      forty_go       44    1371            0.2839            0.2722           0.0117 -0.0145 0.0372
+     rookie fixed_2_5s_maximum_velocity_mps          10 forty_size forty_size_go       44    1371            0.2587            0.2633          -0.0046 -0.0174 0.0081
+     rookie fixed_2_5s_maximum_velocity_mps          10 forty_time forty_time_go       44    1371            0.2764            0.2674           0.0089 -0.0136 0.0312
+     rookie fixed_2_5s_maximum_velocity_mps          20      forty      forty_go       32    1197            0.2647            0.2341           0.0305 -0.0135 0.0754
+     rookie fixed_2_5s_maximum_velocity_mps          20 forty_size forty_size_go       32    1197            0.2539            0.2459           0.0080 -0.0231 0.0376
+     rookie fixed_2_5s_maximum_velocity_mps          20 forty_time forty_time_go       32    1197            0.2821            0.2642           0.0179 -0.0269 0.0615
+
+RELIABILITY
+      scope                          target  players    rho  rho_low  rho_high  icc_absolute  icc_low  icc_high  median_absolute_difference_mps
+all_regular fixed_2_5s_maximum_velocity_mps       63 0.5836   0.3652    0.7356        0.4798   0.2603    0.6536                          0.2149
+all_regular            maximum_velocity_mps       67 0.5280   0.2954    0.7260        0.4191   0.0751    0.7117                          0.1920
+    combine            maximum_velocity_mps        7 0.6429  -0.4118    1.0000        0.7651  -0.2013    0.8702                          0.0823
+     rookie fixed_2_5s_maximum_velocity_mps       50 0.4133   0.1417    0.6282        0.3721   0.0934    0.5965                          0.2686
+     rookie            maximum_velocity_mps       59 0.4132   0.1504    0.6305        0.4603   0.2145    0.6386                          0.2469
+
+CORRELATIONS (common model samples)
+      scope                          target  min_routes                           trait  players     rho     low    high
+all_regular            maximum_velocity_mps          10                           forty       57 -0.3901 -0.5772 -0.1569
+all_regular            maximum_velocity_mps          10 combine_go_maximum_velocity_mps       57  0.3536  0.0882  0.5656
+all_regular            maximum_velocity_mps          20                           forty       51 -0.3693 -0.5776 -0.1387
+all_regular            maximum_velocity_mps          20 combine_go_maximum_velocity_mps       51  0.3198  0.0457  0.5577
+all_regular fixed_2_5s_maximum_velocity_mps          10                           forty       54 -0.2901 -0.5042 -0.0364
+all_regular fixed_2_5s_maximum_velocity_mps          10 combine_go_maximum_velocity_mps       54  0.2571 -0.0120  0.5080
+all_regular fixed_2_5s_maximum_velocity_mps          20                           forty       43 -0.2915 -0.5258 -0.0111
+all_regular fixed_2_5s_maximum_velocity_mps          20 combine_go_maximum_velocity_mps       43  0.3389  0.0632  0.5799
+     rookie            maximum_velocity_mps          10                           forty       50 -0.2665 -0.5098 -0.0044
+     rookie            maximum_velocity_mps          10 combine_go_maximum_velocity_mps       50  0.4300  0.1586  0.6411
+     rookie            maximum_velocity_mps          20                           forty       42 -0.2498 -0.5173  0.0531
+     rookie            maximum_velocity_mps          20 combine_go_maximum_velocity_mps       42  0.4296  0.1312  0.6674
+     rookie fixed_2_5s_maximum_velocity_mps          10                           forty       44 -0.2289 -0.5011  0.0499
+     rookie fixed_2_5s_maximum_velocity_mps          10 combine_go_maximum_velocity_mps       44  0.3043 -0.0196  0.5833
+     rookie fixed_2_5s_maximum_velocity_mps          20                           forty       32 -0.1581 -0.4583  0.1825
+     rookie fixed_2_5s_maximum_velocity_mps          20 combine_go_maximum_velocity_mps       32  0.4331  0.0706  0.6926

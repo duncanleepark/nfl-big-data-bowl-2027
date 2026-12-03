@@ -1,0 +1,94 @@
+DISTINCTIVE GAUNTLET SIGNAL: COMBINE-ONLY CHECK
+
+RESEARCH QUESTION
+Does gauntlet crossing speed help predict how receivers carry speed through NFL catches, beyond their 40 and body size?
+
+READOUT
+Repeatable gauntlet variation remains after the specified 40/body-size controls.
+Primary sample: 86 paired receivers (172 gauntlet runs), versus 93 raw paired receivers.
+Raw same-sample ICC: 0.727 [0.606, 0.812].
+Held-out residual ICC: 0.768 [0.664, 0.857].
+Class-centered residual ICC: 0.713 [0.585, 0.813].
+Conditional mixed-model ICC: 0.714 [0.561, 0.794].
+Conditional receiver SD: 0.287 m/s; rep residual SD: 0.182 m/s.
+Stronger tracked-40 control, common 84-receiver subset: conditional ICC 0.715 [0.560, 0.792].
+Recommendation: advance the measurement to NFL catch-window feasibility, while
+keeping the expectation score provisional. Do not label residuals catching skill.
+
+IMPORTANT CALIBRATION LIMIT
+40 + body size expectation model held-out R²=-0.206; skill vs fold-training-mean=-0.062.
+Expected-speed RMSE=0.353 m/s versus fold-mean RMSE=0.343 m/s.
+The baseline does not accurately predict gauntlet speed across classes. Subtracting
+an imperfect expectation can add stable prediction errors to both residual reps.
+Class-centering and the separate conditional variance model address different parts
+of this concern; none proves an intrinsic skill or full removal of athletic ability.
+Do not interpret raw-minus-adjusted ICC changes as a causal variance decomposition.
+Do not present the above-expectation residual as a calibrated scouting ranking.
+
+METHODS
+WR GAUNTLET_DRILL central course y=10->40 or 40->10 source yards, unchanged from
+the drill audit. First two valid chronological runs; all pairs are mirrored.
+Primary requires finite positive official 40, height and weight for both-run receivers.
+Seven raw repeat receivers lack official 40 and are excluded; no missing-value imputation.
+Unadjusted and adjusted primary comparisons use the same complete-case pairs.
+Expected two-run mean is fit on other draft classes only, equal receiver weight.
+Predictors: official 40, height and weight; training-only standardization; fixed
+ridge penalty 1, unpenalized intercept. No penalty/feature/outcome selection.
+Both held-out repetitions subtract the same expectation. Neither repetition from
+a held-out receiver enters training. Raw and residual ICC(A,1) penalize disagreement.
+Residual class-centering removes each class paired grand mean from both runs.
+Complementary Gaussian REML: each raw run ~ linear controls + class fixed effects
++ receiver random intercept. Conditional ICC=receiver/(receiver+rep residual variance).
+This is an all-sample variance diagnostic, not held-out accuracy or an absolute-
+agreement ICC between the residual pairs; differences in estimands are explicit.
+Sensitivity: unpenalized expected-speed regression on same primary sample; stronger
+controls adding mean tracked-40 central-course speed on its available subset. An
+official-40/body-size-only comparison is refit on that identical subset.
+2000 full-refit paired-receiver bootstraps per specification, within draft
+class, seed 20261203. Each resampled receiver retains both gauntlet runs; duplicate
+draws are distinct clusters in REML. Refit class holdouts, scaling, expectations,
+residuals and conditional variance models every time. Percentile 95% intervals.
+Leave one receiver out, refit the entire primary analysis, and export influence.
+
+SUMMARY
+          specification                               label  players  raw_icc  residual_icc  raw_class_centered_icc  residual_class_centered_icc  residual_rho  residual_sd_a_mps  residual_sd_b_mps  median_absolute_rep_difference_mps  expectation_mae_mps  expectation_rmse_mps  fold_mean_rmse_mps  oof_r2  skill_vs_fold_mean  conditional_icc  conditional_player_sd_mps  rep_residual_sd_mps  raw_icc_low  raw_icc_high  residual_icc_low  residual_icc_high  raw_class_centered_icc_low  raw_class_centered_icc_high  residual_class_centered_icc_low  residual_class_centered_icc_high  conditional_icc_low  conditional_icc_high  conditional_player_sd_mps_low  conditional_player_sd_mps_high  rep_residual_sd_mps_low  rep_residual_sd_mps_high  expectation_rmse_mps_low  expectation_rmse_mps_high  oof_r2_low  oof_r2_high  bootstrap_successful  bootstrap_failed
+                primary                40 + height + weight       86   0.7273        0.7685                  0.7011                       0.7131        0.7442             0.3517             0.4016                              0.1717               0.2840                0.3530              0.3426 -0.2062             -0.0615           0.7139                     0.2872               0.1818       0.6065        0.8121            0.6639             0.8573                      0.5619                       0.7899                           0.5851                            0.8127               0.5612                0.7940                         0.2222                          0.3242                   0.1536                    0.2087                    0.2961                     0.4341     -0.5625      -0.0741                  2000                 0
+                    ols      Same controls, unpenalized fit       86   0.7273        0.7690                  0.7011                       0.7136        0.7459             0.3520             0.4020                              0.1717               0.2844                0.3535              0.3426 -0.2092             -0.0641           0.7139                     0.2872               0.1818       0.6065        0.8121            0.6649             0.8581                      0.5619                       0.7899                           0.5871                            0.8140               0.5612                0.7940                         0.2222                          0.3242                   0.1536                    0.2087                    0.2965                     0.4347     -0.5776      -0.0759                  2000                 0
+tracked_common_baseline      40 + size on tracked-40 subset       84   0.7294        0.7706                  0.7014                       0.7109        0.7478             0.3532             0.4035                              0.1666               0.2832                0.3547              0.3459 -0.2078             -0.0514           0.7146                     0.2875               0.1817       0.6048        0.8139            0.6650             0.8607                      0.5604                       0.7878                           0.5880                            0.8085               0.5626                0.7927                         0.2228                          0.3239                   0.1541                    0.2103                    0.2968                     0.4407     -0.5691      -0.0742                  2000                 0
+              tracked40 40 + size + tracked-40 course speed       84   0.7294        0.7687                  0.7014                       0.7147        0.7552             0.3533             0.4006                              0.1666               0.2808                0.3533              0.3459 -0.1979             -0.0428           0.7147                     0.2876               0.1817       0.6048        0.8139            0.6642             0.8654                      0.5604                       0.7878                           0.5962                            0.8205               0.5598                0.7924                         0.2211                          0.3231                   0.1541                    0.2103                    0.2969                     0.4522     -0.6724      -0.0516                  2000                 0
+
+PRIMARY CLASS HOLDOUTS
+ held_out_class  players  train_players  raw_icc  residual_icc  expectation_mae_mps  expectation_rmse_mps  mean_expected_mps  mean_observed_mps  mean_residual_mps specification
+           2023       30             56   0.6146        0.6288               0.2524                0.3276             7.7783             7.6253            -0.1529       primary
+           2024       26             60   0.7692        0.7793               0.2881                0.3574             7.7468             7.6755            -0.0712       primary
+           2025       30             56   0.7278        0.7389               0.3120                0.3731             7.6354             7.8596             0.2242       primary
+
+INFLUENCE RANGES
+     residual_icc  residual_class_centered_icc  conditional_icc
+min        0.7490                       0.6953           0.6990
+max        0.7955                       0.7441           0.7448
+
+EXCLUDED RAW PAIRS
+ nfl_id            display_name  forty  combine_height  combine_weight
+  55884      Jaxon Smith-Njigba    NaN          72.625             196
+  56471               Jake Bobo    NaN          76.000             206
+  57824 Marcus Rosemy-Jacksaint    NaN          73.125             195
+  58263               Jack Bech    NaN          73.250             214
+  58717          Jacolby George    NaN          71.000             172
+  58751         Ja'Corey Brooks    NaN          74.000             184
+  58968         Xavier Restrepo    NaN          69.875             209
+
+BOOTSTRAP FAILURES: 0
+
+INTERPRETATION
+This supports a repeatable movement difference under the specified linear controls.
+It does not establish independence from every physical trait, catching skill, cause,
+day-to-day stability, NFL transfer or incremental predictive benefit. Stable pacing,
+coaching, protocol, tag/course offsets and measurement structure can also contribute.
+The official 40 and tracked-40 controls are measured with error; they do not perfectly
+represent sprint capacity. Mirrored repetitions come from the same Combine session.
+All three classes were already inspected; this is exploratory measurement evidence.
+The broad NFL catch research question remains untested in this script.
+
+REPRODUCE
+MPLCONFIGDIR=/tmp/wr-gauntlet-mpl .venv/bin/python exploratory_scripts/wr_gauntlet_distinctive_signal.py --bootstrap 2000
