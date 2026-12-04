@@ -1,0 +1,21 @@
+game_id,play_id,nfl_id,season,route_ran,display_name,home_team_abbr,visitor_team_abbr,quarter,game_clock,measurement_status,is_regular_nonnullified_wr_alignment,n_breaks,n_brakes,max_angle,stratum,example
+2023121600,3508,55887,2023,OUT,Jordan Addison,CIN,MIN,4,05:57,automated_unreviewed,True,1.0,0.0,48.35938776533769,no matched brake,1
+2023110501,4461,55887,2023,OUT,Jordan Addison,ATL,MIN,4,00:27,automated_unreviewed,True,1.0,1.0,72.28838631524286,sharp braked,2
+2023102913,4067,55998,2023,CORNER,Tyler Scott,LAC,CHI,4,04:06,automated_unreviewed,True,1.0,0.0,51.08877968572193,no matched brake,3
+2023091000,2078,55904,2023,SLANT,Jonathan Mingo,ATL,CAR,3,11:37,automated_unreviewed,True,1.0,0.0,39.143986414571,no matched brake,4
+2023091708,2999,55959,2023,IN,Michael Wilson,ARI,NYG,3,01:04,automated_unreviewed,True,1.0,0.0,94.96985931534769,no matched brake,5
+2023121005,3537,55904,2023,IN,Jonathan Mingo,NO,CAR,4,05:33,automated_unreviewed,True,1.0,1.0,41.86027363538682,shallow braked,6
+2023100810,2351,55920,2023,IN,Rashee Rice,MIN,KC,3,12:39,automated_unreviewed,True,1.0,1.0,44.430610507433755,shallow braked,7
+2024010712,2970,55959,2023,OUT,Michael Wilson,ARI,SEA,4,12:17,automated_unreviewed,True,3.0,1.0,118.52311860631099,multiple,8
+2023103000,3036,55965,2023,POST,Tre Tucker,DET,LV,3,03:13,automated_unreviewed,True,0.0,0.0,,no candidate,9
+2023102207,1743,56471,2023,IN,Jake Bobo,SEA,ARI,2,06:18,automated_unreviewed,True,1.0,1.0,43.22670328443991,shallow braked,10
+2023102902,1357,55887,2023,IN,Jordan Addison,GB,MIN,2,11:07,automated_unreviewed,True,1.0,1.0,76.65988489802734,sharp braked,11
+2023102209,1833,55920,2023,IN,Rashee Rice,KC,LAC,2,02:00,automated_unreviewed,True,2.0,1.0,33.23845973611026,multiple,12
+2023102600,2992,56056,2023,IN,Trey Palmer,BUF,TB,3,03:33,automated_unreviewed,True,1.0,1.0,83.99864163716273,sharp braked,13
+2023102201,1976,55998,2023,IN,Tyler Scott,CHI,LV,2,01:36,automated_unreviewed,True,1.0,1.0,62.93555293199651,sharp braked,14
+2023111903,3260,56220,2023,IN,Malik Heath,GB,LAC,4,11:24,automated_unreviewed,True,1.0,1.0,21.499494018097266,shallow braked,15
+2023092100,1336,56118,2023,OUT,Ronnie Bell,SF,NYG,2,07:53,automated_unreviewed,True,0.0,0.0,,no candidate,16
+2023111204,1065,55887,2023,POST,Jordan Addison,MIN,NO,2,13:53,automated_unreviewed,True,2.0,0.0,42.689132613511504,multiple,17
+2023112700,3786,55998,2023,IN,Tyler Scott,MIN,CHI,4,01:15,automated_unreviewed,True,2.0,0.0,144.87993834728948,multiple,18
+2024010704,3564,56052,2023,POST,Kayshon Boutte,NE,NYJ,4,03:00,automated_unreviewed,True,0.0,0.0,,no candidate,19
+2023121400,365,55965,2023,POST,Tre Tucker,LV,LAC,1,09:49,automated_unreviewed,True,0.0,0.0,,no candidate,20

@@ -8,7 +8,7 @@ to zero (the position mean), and a missingness indicator is included for each
 trait.
 
 Run:
-    python model_a.py
+    python old-research/model_a.py
 
 Outputs:
     data/model_a_coefficients.csv

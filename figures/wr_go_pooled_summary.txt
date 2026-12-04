@@ -1,0 +1,230 @@
+POOLED NFL GO-SPEED ANALYSIS
+
+Primary: 65 receivers, 4411 routes, 1207 receiver-games.
+Baseline MAE: 0.2312 m/s; with Combine GO: 0.2362 m/s.
+Improvement: -0.0050 m/s; full-pipeline 95% bootstrap interval [-0.0386, +0.0139].
+Positive improvement favors adding tracking. Each receiver has equal evaluation weight.
+
+READOUT
+Tracking improves MAE in 1 of 3 primary class holdouts.
+4 of 4 comparison intervals include zero.
+The current analysis does not establish incremental predictive value for full-
+recording Combine GO maximum speed beyond official 40 and body size.
+NFL pooling produces useful precision estimates, but this alone is not evidence
+that Combine GO tracking improves scouting predictions. Keep the pooled NFL
+estimates as a movement benchmark and treat this added-value result as uncertain.
+An eventual matched early-acceleration/segment analysis would test a different
+measurement, requiring its own definition and validation before outcome testing.
+
+METHOD
+Source: unchanged observed NFL GO exports, REG/non-nullified WR/slot. Keep complete
+cushion, coverage, alignment and motion context. All models use identical receivers
+with positive official 40, height, weight and median raw Combine GO maximum speed.
+Primary includes >=1 complete NFL route, replacing a hard exposure cutoff with
+measurement precision. Original57 sensitivity preserves the previous primary cohort.
+Rookie-only and fixed 2.5-second NFL-window analyses are prespecified sensitivities.
+The latter excludes early throws, but still uses full-recording Combine maxima.
+
+Within each leave-one-draft-class-out fold:
+1. Fit NFL context plus random receiver and nested receiver-game intercepts using
+   training receivers only, by Gaussian REML. Numerical scaling uses training data.
+   Context: duration + duration squared (except fixed window), speed at snap, cushion,
+   linear NFL season, man/zone, WR/slot and motion. Linear season replaces categorical
+   season to permit explicit extrapolation to 2023 when that class is held out.
+   Extrapolated rows are counted below. No cohort intercept or outcome-selected terms.
+2. Remove fixed context deviations, keeping the training reference-context intercept.
+   Identical adjustment is used for baseline and augmented models.
+3. Form unshrunk GLS receiver-level sufficient statistics, with measurement variance
+   derived from the training game and route variances and actual route/game counts.
+   Fit a REML random-effects measurement-error meta-regression: receiver variance
+   plus that known sampling variance. This carries unequal NFL precision into fitting
+   without using pre-shrunk BLUPs as ground truth. No ridge or tuned hyperparameters.
+   Baseline traits: official 40, height, weight; augmented adds raw Combine GO speed.
+   Exported trait coefficients express speed change per training-sample SD.
+   A mean-only hierarchical model supplies a diagnostic no-trait comparator.
+4. Predict held-out receivers using their Combine traits only. No held-out player
+   or game random effect is estimated for their prediction. Their NFL routes supply
+   only evaluation outcomes: mean adjusted speed per game, then mean across games.
+   Each game has equal weight within receiver; each receiver has equal final weight.
+   Evaluation targets are unshrunk, identical across models, and remain noisy.
+
+Uncertainty: 1000 receiver-cluster bootstrap samples, stratified by draft class,
+seed 20261203. Resample entire histories; duplicate draws become distinct clusters.
+Every bootstrap refits context, variance components, trait scaling, measurement-error
+regression and all class holdouts. Intervals are 2.5/97.5 percentiles of paired MAE
+differences. Failed replicates are logged, not silently replaced. Classes themselves
+are not resampled; only three classes exist. Shared team/QB dependence is not modeled.
+
+DESCRIPTIVE NFL RECEIVER ESTIMATES
+Fit the context-only mixed model to the full primary sample, without Combine traits.
+Export empirical-Bayes receiver estimates at common reference context, shrinkage
+reliability, route/game counts and approximate 95% prediction-error intervals.
+Intervals include fixed-effect estimation uncertainty, conditional on fitted variance
+components, and omit variance-component/context-specification uncertainty. They are
+descriptive and are never used as held-out ground truth or prediction inputs.
+Median routes/games: 50.0/16.0.
+Median conditional reliability: 0.714.
+Median 95% interval width: 0.431 m/s.
+
+COMPARISONS
+  scenario                     label  players  routes  games  mean_mae_mps  baseline_mae_mps  augmented_mae_mps  improvement_mps  baseline_rmse_mps  augmented_rmse_mps  improved_players     low   high  bootstrap_successful  bootstrap_failed
+   primary     All regular-season GO       65    4411   1207        0.2339            0.2312             0.2362          -0.0050             0.3229              0.3257                28 -0.0386 0.0139                  1000                 0
+    rookie          Rookie-season GO       63    2279    637        0.3122            0.3232             0.3248          -0.0017             0.4366              0.4375                28 -0.0234 0.0284                  1000                 0
+fixed_2_5s  GO maximum through 2.5 s       65    2634   1038        0.2603            0.2583             0.2623          -0.0040             0.3182              0.3212                27 -0.0365 0.0099                  1000                 0
+original57 Original 57-player cohort       57    4375   1185        0.2070            0.2032             0.2086          -0.0054             0.2672              0.2718                27 -0.0463 0.0140                  1000                 0
+
+PRIMARY FOLDS
+scenario  held_out_class     model  players  train_players  routes  mae_mps  rmse_mps  remaining_player_variance  context_player_variance  context_game_variance  context_residual_variance  season_extrapolation_routes
+ primary            2023      mean       24             41    2310   0.1625    0.2165                     0.0484                   0.0489                 0.0437                     0.6352                          901
+ primary            2023  baseline       24             41    2310   0.1569    0.2162                     0.0393                   0.0489                 0.0437                     0.6352                          901
+ primary            2023 augmented       24             41    2310   0.1626    0.2219                     0.0415                   0.0489                 0.0437                     0.6352                          901
+ primary            2024      mean       24             41    1540   0.2593    0.3535                     0.0410                   0.0414                 0.0410                     0.6574                            0
+ primary            2024  baseline       24             41    1540   0.2626    0.3591                     0.0318                   0.0414                 0.0410                     0.6574                            0
+ primary            2024 augmented       24             41    1540   0.2746    0.3627                     0.0322                   0.0414                 0.0410                     0.6574                            0
+ primary            2025      mean       17             48     561   0.2989    0.4087                     0.0359                   0.0361                 0.0311                     0.6595                            0
+ primary            2025  baseline       17             48     561   0.2917    0.3883                     0.0291                   0.0361                 0.0311                     0.6595                            0
+ primary            2025 augmented       17             48     561   0.2858    0.3878                     0.0302                   0.0361                 0.0311                     0.6595                            0
+
+INFLUENCE: FULL PRIMARY PIPELINE REFIT AFTER REMOVING EACH RECEIVER
+Leave-one-receiver-out improvement range: -0.0124 to +0.0004 m/s.
+ removed_name  improvement_mps
+ Brian Thomas          -0.0124
+  Tez Johnson          -0.0086
+Ryan Flournoy          -0.0075
+  Rashee Rice          -0.0067
+ Roman Wilson          -0.0066
+ removed_name  improvement_mps
+ Jalen Brooks          -0.0030
+Jamari Thrash          -0.0024
+   Jimmy Horn          -0.0019
+  Ronnie Bell          -0.0019
+Ladd McConkey           0.0004
+
+SAMPLE COVERAGE
+ nfl_id            display_name  draft_year  forty  combine_height  combine_weight  combine_go_speed_mps  combine_reps  complete_combine  observed_go_routes_before_context  primary_routes  primary_games  rookie_routes  rookie_games  fixed_2_5s_routes  fixed_2_5s_games  original57_routes  original57_games
+  56056             Trey Palmer        2023   4.33          72.250             192             10.033000           1.0              True                                106             100             27             72            16                 60                22                100                27
+  56118             Ronnie Bell        2023   4.54          71.625             191              8.933688           1.0              True                                 33              31             16             10             7                 18                 9                 31                16
+  55885        Quentin Johnston        2023    NaN          74.750             208              9.473184           1.0             False                                291               0              0              0             0                  0                 0                  0                 0
+  55920             Rashee Rice        2023   4.51          72.625             204              9.167368           1.0              True                                 48              47             21             21            12                 25                15                 47                21
+  56198            Dontay Demus        2023   4.57          75.125             212              9.464040           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  56238         Jadon Haselwood        2023   4.66          74.250             215              9.141968           2.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  56109            Jalen Brooks        2023   4.69          73.000             201              8.835136           1.0              True                                 56              56             19              7             4                 37                17                 56                19
+  56541           Rakim Jarrett        2023   4.44          71.875             192              9.484360           1.0              True                                 26              23             11              5             4                 12                 9                 23                11
+  56371             Jalen Wayne        2023   4.51          73.750             210              9.206992           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  56052          Kayshon Boutte        2023   4.50          71.250             195                   NaN           NaN             False                                200               0              0              0             0                  0                 0                  0                 0
+  55959          Michael Wilson        2023   4.58          73.875             213              9.411208           1.0              True                                242             233             45             69            12                131                43                233                45
+  55928             Marvin Mims        2023   4.38          70.875             183              9.599168           1.0              True                                176             171             44             69            16                132                44                171                44
+  55915             Jayden Reed        2023   4.45          70.875             187              9.438640           1.0              True                                 83              75             30             36            11                 49                25                 75                30
+  56015          Justin Shorter        2023   4.55          76.250             229              9.280144           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  55938             Jalin Hyatt        2023   4.40          72.125             176              9.451848           1.0              True                                167             166             37             94            17                 88                33                166                37
+  55884      Jaxon Smith-Njigba        2023    NaN          72.625             196                   NaN           NaN             False                                198               0              0              0             0                  0                 0                  0                 0
+  56121            Grant DuBose        2023   4.57          74.375             201                   NaN           NaN             False                                  4               0              0              0             0                  0                 0                  0                 0
+  56361           Jaray Jenkins        2023   4.60          73.625             204              9.178544           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  55965              Tre Tucker        2023   4.40          68.625             182              9.717024           1.0              True                                328             313             47             58            13                195                44                313                47
+  55939          Cedric Tillman        2023   4.54          75.375             213              9.271000           2.0              True                                159             154             32             69            11                 89                30                154                32
+  56084           Antoine Green        2023   4.47          73.750             199              9.082024           1.0              True                                  8               8              4              8             4                  8                 4                  0                 0
+  55998             Tyler Scott        2023   4.44          69.875             177              9.588500           2.0              True                                 57              55             13             55            13                 34                12                 55                13
+  56070       Xavier Hutchinson        2023   4.53          73.875             203              9.027160           1.0              True                                126             121             36             23             9                 72                34                121                36
+  55887          Jordan Addison        2023   4.49          71.125             173                   NaN           NaN             False                                253               0              0              0             0                  0                 0                  0                 0
+  56075         Demario Douglas        2023   4.44          68.250             179              9.518904           1.0              True                                104              94             39             36            12                 67                34                 94                39
+  56559           Mitch Tinsley        2023   4.60          72.000             199              9.131808           1.0              True                                 34              32             11              0             0                 14                 7                 32                11
+  56042              Puka Nacua        2023    NaN          73.625             201              9.553448           1.0             False                                109               0              0              0             0                  0                 0                  0                 0
+  55934               Tank Dell        2023   4.49          68.375             165              9.634728           1.0              True                                102              97             24             44            11                 57                23                 97                24
+  56220             Malik Heath        2023   4.64          74.375             213              9.481312           2.0              True                                 53              52             22             19             9                 33                20                 52                22
+  55990            Derius Davis        2023   4.36          68.375             165              9.451848           1.0              True                                 36              31             16             10             7                 23                15                 31                16
+  56232      Bryce Ford-Wheaton        2023   4.38          75.750             221              9.216136           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  55904          Jonathan Mingo        2023   4.46          73.750             220              9.499600           2.0              True                                114             113             33             63            14                 67                27                113                33
+  56060              A.T. Perry        2023   4.47          75.500             198              9.260840           1.0              True                                 48              48              8             48             8                 28                 8                 48                 8
+  56062          Elijah Higgins        2023   4.54          75.000             235              9.055608           1.0              True                                 44              35             18              5             4                 19                 8                 35                18
+  56471               Jake Bobo        2023    NaN          76.000             206              8.459216           1.0             False                                 53               0              0              0             0                  0                 0                  0                 0
+  56563          Jacob Copeland        2023   4.42          71.250             201              9.048496           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  56239            Joseph Ngata        2023   4.54          75.125             217              9.410700           2.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  56248          Jason Brownlee        2023   4.59          74.000             198              9.489440           1.0              True                                 50              50             10             45             6                 23                 8                 50                10
+  56071          Andrei Iosivas        2023   4.43          75.125             205              9.391904           1.0              True                                210             205             46             35            12                 99                39                205                46
+  57302        Jha'Quan Jackson        2024   4.42          69.125             188              9.459976           1.0              True                                  2               2              2              2             2                  1                 1                  0                 0
+  57263           Anthony Gould        2024   4.39          68.375             174              9.161272           1.0              True                                  4               4              4              1             1                  3                 3                  0                 0
+  57345            Brenden Rice        2024   4.50          74.375             208              8.918448           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  57373       Cornelius Johnson        2024   4.44          74.750             212              9.360408           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  57355           Devaughn Vele        2024   4.47          76.000             203              9.125712           1.0              True                                 67              64             22             31            12                 41                16                 64                22
+  57565         Isaiah Williams        2024   4.63          69.250             182              8.692896           1.0              True                                 25              25             10              2             2                 12                 8                 25                10
+  57158            Ja'Lynn Polk        2024   4.52          73.375             203              9.122664           1.0              True                                 59              58             14             58            14                 35                13                 58                14
+  57213          Jalen McMillan        2024   4.47          73.000             197                   NaN           NaN             False                                 57               0              0              0             0                  0                 0                  0                 0
+  57277           Jamari Thrash        2024   4.46          71.750             188              9.010904           1.0              True                                 46              45             15             17             6                 24                12                 45                15
+  57231             Javon Baker        2024   4.54          73.250             202              9.066784           1.0              True                                  4               4              3              4             3                  3                 3                  0                 0
+  57154            Keon Coleman        2024   4.61          75.250             213              9.213088           1.0              True                                140             137             24             80            13                 92                23                137                24
+  57221          Luke McCaffrey        2024   4.46          73.625             198              9.081008           1.0              True                                 46              44             20             31            14                 22                15                 44                20
+  57304        Malik Washington        2024   4.47          68.500             191              9.216136           1.0              True                                 64              60             24             38            12                 29                18                 60                24
+  57824 Marcus Rosemy-Jacksaint        2024    NaN          73.125             195              9.118600           1.0             False                                  0               0              0              0             0                  0                 0                  0                 0
+  57205            Roman Wilson        2024   4.39          70.750             185              9.220200           1.0              True                                 40              40             11              0             0                 22                10                 40                11
+  57130             Rome Odunze        2024   4.45          74.875             212              9.382760           1.0              True                                155             147             29            103            17                 90                28                147                29
+  57361         Tahj Washington        2024    NaN          69.750             174              9.279128           1.0             False                                 10               0              0              0             0                  0                 0                  0                 0
+  57223           Troy Franklin        2024   4.41          73.875             176              9.455912           1.0              True                                152             145             33             56            16                 96                33                145                33
+  57153          Xavier Legette        2024   4.39          73.000             221              9.230360           1.0              True                                136             132             30             65            15                 79                27                132                30
+  57201         Jermaine Burton        2024   4.45          72.250             196              9.311640           1.0              True                                 41              40             10             40            10                 29                 9                 40                10
+  57256            Jacob Cowing        2024   4.38          68.375             168              9.494520           2.0              True                                 10              10              5             10             5                  5                 4                 10                 5
+  57660      Lideatrick Griffin        2024   4.43          70.000             181              9.148064           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  57155           Ladd McConkey        2024   4.39          71.625             186              8.993632           1.0              True                                 78              69             29             36            14                 45                24                 69                29
+  57173         Adonai Mitchell        2024   4.34          74.250             205              9.130792           1.0              True                                103             102             28             47            14                 56                19                102                28
+  57152          Ricky Pearsall        2024   4.41          73.000             189              9.528048           1.0              True                                 74              73             20             41            11                 39                20                 73                20
+  57144            Brian Thomas        2024   4.33          74.875             209              9.884664           1.0              True                                173             170             31             76            17                112                31                170                31
+  57234         Devontez Walker        2024   4.36          73.500             193              9.511792           1.0              True                                 16              16             10              7             4                 15                10                 16                10
+  57305           Johnny Wilson        2024   4.52          78.375             231                   NaN           NaN             False                                 25               0              0              0             0                  0                 0                  0                 0
+  57291               Bub Means        2024   4.43          73.000             212              9.426448           1.0              True                                 13              13              4             13             4                  4                 2                 13                 4
+  57336           Ryan Flournoy        2024   4.44          72.750             202              9.531096           1.0              True                                 70              69             19             24             8                 41                17                 69                19
+  57606             Jalen Coker        2024   4.57          73.375             208              8.968232           1.0              True                                 75              71             21             35            11                 37                18                 71                21
+  58734        Andrew Armstrong        2025   4.51          75.750             202              9.168460           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58883           Antwane Wells        2025   4.58          72.750             201              9.213404           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58315             Arian Smith        2025   4.36          72.125             179              9.416089           1.0              True                                 37              34             13             34            13                 18                 8                 34                13
+  58308            Chimere Dike        2025   4.34          72.625             196              9.255481           1.0              True                                 44              41             15             41            15                 17                11                 41                15
+  58449          Dominic Lovett        2025   4.40          70.000             185              9.557942           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58341           Elic Ayomanor        2025   4.44          73.750             206              9.233128           1.0              True                                 90              89             16             89            16                 53                14                 89                16
+  58313         Dont'e Thornton        2025   4.30          76.625             205                   NaN           NaN             False                                 41               0              0              0             0                  0                 0                  0                 0
+  58901          Da'Quan Felton        2025   4.50          76.750             213              9.212499           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58514          Elijhah Badger        2025   4.43          73.375             200              9.127889           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58275            Isaac TeSlaa        2025   4.43          75.625             214              9.519787           1.0              True                                 80              77             17             77            17                 43                12                 77                17
+  59278             Isaiah Bond        2025   4.39          70.625             180              9.563980           1.0              True                                 83              82             16             82            16                 52                16                 82                16
+  59004            Isaiah Neyor        2025   4.40          76.250             218              9.356704           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58717          Jacolby George        2025    NaN          71.000             172              9.017429           1.0             False                                  0               0              0              0             0                  0                 0                  0                 0
+  58338            Jalen Royals        2025   4.42          72.000             205              8.712950           1.0              True                                  9               9              1              9             1                  6                 1                  0                 0
+  58751         Ja'Corey Brooks        2025    NaN          74.000             184              9.248318           1.0             False                                  0               0              0              0             0                  0                 0                  0                 0
+  58263               Jack Bech        2025    NaN          73.250             214              9.027094           1.0             False                                 36               0              0              0             0                  0                 0                  0                 0
+  58239          Jayden Higgins        2025   4.47          76.125             214              9.134155           1.0              True                                 65              62             17             62            17                 31                13                 62                17
+  58333             Jaylin Lane        2025   4.34          69.750             191              9.368504           1.0              True                                 33              32             13             32            13                 13                10                 32                13
+  58284             Jaylin Noel        2025   4.39          70.250             194              9.259777           1.0              True                                 16              15             10             15            10                 11                 8                 15                10
+  58413              Jimmy Horn        2025   4.46          68.125             174              9.768541           1.0              True                                 14              12              8             12             8                  8                 6                 12                 8
+  58343          Jordan Watkins        2025   4.37          71.250             196              9.526226           1.0              True                                  1               1              1              1             1                  1                 1                  0                 0
+  58494              Josh Kelly        2025   4.70          72.625             186              9.080255           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58447        Konata Mumpfield        2025   4.59          71.375             186              9.271001           1.0              True                                 31              30             13             30            13                 23                13                 30                13
+  58445           Kaden Prather        2025   4.46          75.500             204              8.876055           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58363   KeAndre Lambert-Smith        2025   4.37          72.750             190                   NaN           NaN             False                                 19               0              0              0             0                  0                 0                  0                 0
+  58721             Kobe Hudson        2025   4.57          72.750             193              8.821155           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58274           Kyle Williams        2025   4.40          70.625             190                   NaN           NaN             False                                 43               0              0              0             0                  0                 0                  0                 0
+  58408        LaJohntay Wester        2025   4.46          69.625             163              8.979490           1.0              True                                  5               4              4              4             4                  1                 1                  0                 0
+  58244           Luther Burden        2025   4.41          72.000             206              9.590828           1.0              True                                 15              14              7             14             7                  9                 6                 14                 7
+  58997               Nick Nash        2025   4.57          74.500             203              9.257600           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58279              Pat Bryant        2025   4.61          74.250             204              9.220484           1.0              True                                 22              22             13             22            13                 13                10                 22                13
+  58977              Roc Taylor        2025   4.49          73.875             213              9.570570           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58443             Ricky White        2025   4.61          73.125             184              9.264698           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58307              Tai Felton        2025   4.37          73.125             183              9.514909           1.0              True                                  4               4              3              4             3                  2                 2                  0                 0
+  58440             Tez Johnson        2025   4.51          69.875             154              9.899316           1.0              True                                 42              33             13             33            13                 21                12                 33                13
+  58493         Traeshon Holden        2025   4.57          74.125             205              9.013677           1.0              True                                  0               0              0              0             0                  0                 0                  0                 0
+  58968         Xavier Restrepo        2025    NaN          69.875             209              8.694706           1.0             False                                  1               0              0              0             0                  0                 0                  0                 0
+
+BOOTSTRAP FAILURE COUNT: 0
+
+INTERPRETATION LIMITS
+These are exploratory class holdouts, not prospective validation: all classes have
+already been inspected and NFL calendar years overlap across classes. Context uses
+observed NFL circumstances; the target is context-adjusted movement, not an absolute
+Combine-only forecast of future realized NFL speed. Receiver effects may contain
+persistent team/QB, coaching and role effects. Tracking and route labels are not
+independently film-validated. 60 primary receivers have only one Combine GO rep;
+the analysis models NFL measurement uncertainty, not unknown Combine trait error.
+It does not test separation, receiving production or causal effects.
+The old median benchmark uses a different target and aggregation. Absolute MAEs
+cannot be compared across those studies to claim an improvement in prediction.
+Interpret baseline versus augmented within each row on the identical target/sample.
+Methods reference: https://www.statsmodels.org/stable/mixed_linear.html
+
+REPRODUCE
+MPLCONFIGDIR=/tmp/wr-go-pooled-mpl .venv/bin/python exploratory_scripts/wr_go_pooled_analysis.py --bootstrap 1000

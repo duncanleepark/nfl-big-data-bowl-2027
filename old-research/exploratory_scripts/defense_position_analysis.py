@@ -1,7 +1,7 @@
 """Explore rookie defensive position coverage and build a transparent impact score.
 
 Run from the repository root:
-    python exploratory_scripts/defense_position_analysis.py
+    python old-research/exploratory_scripts/defense_position_analysis.py
 
 Add --output PATH to export one row per defensive rookie, including seasonal
 event totals and the cumulative score through the seasons present in the data.
@@ -521,7 +521,7 @@ def analyze(
 
 
 def main() -> None:
-    repository_root = Path(__file__).resolve().parent.parent
+    repository_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--data-dir",

@@ -1,0 +1,175 @@
+MATCHED EARLY SPEED-GAIN FEASIBILITY AUDIT
+
+RECOMMENDATION: DO NOT ADVANCE THIS CANDIDATE TO TRANSFER PREDICTION YET.
+Coverage is adequate for an NFL pilot: 102 Combine recordings and 4710 NFL routes.
+Matched sample: 69 receivers; 56 have >=10 NFL observations across >=5 games.
+Combine repeated-attempt ICC: -0.017 across 7 receivers.
+All-season NFL game-half ICC: 0.160 (95% interval -0.089 to 0.635).
+Rookie NFL game-half ICC: 0.456 (95% interval 0.072 to 0.780).
+The rookie estimate is encouraging but cannot establish Combine repeatability.
+No prespecified Combine sensitivity has a repeatability interval excluding zero.
+NFL +/-0.1 s clock shifts change same-route gains by median 0.329-0.333 m/s.
+Player orderings remain fairly stable. Absolute values are more clock-sensitive.
+Visual review shows that some Combine records already contain movement below the
+onset threshold and some NFL paths curve or hesitate during their early release.
+An identical threshold clock therefore does not establish identical football phases.
+Retain this negative/uncertain measurement result; do not tune windows to seek transfer.
+A next measurement search should start from repeated usable Combine recordings.
+
+Candidate: smoothed speed at onset+1.5 s minus speed at onset+0.5 s (m/s).
+Onset: first >=1 m/s period sustained >=0.2 s, linearly interpolated.
+This is a movement threshold, not a cue/reaction time or a football-validated release.
+Same 10 Hz, yard-to-metre conversion and centered 3-sample speed mean in both settings.
+Require full raw smoothing support at endpoint; no samples after NFL throw.
+Already at threshold at window start: left-censored, feature missing. No later restart.
+A nonzero speed below threshold is not automatically excluded. Such recordings can
+show an observable threshold crossing without showing physiological movement onset.
+Primary NFL sample excludes known motion at snap and missing motion status.
+Negative gains, heading changes and post-onset slowdowns remain observed, with flags.
+No geometry or outcome-derived quality screen; NFL labels remain source GO routes.
+
+SCOPE
+Combine WR GO_ROUTE_RIGHT recordings and existing REG/non-nullified NFL WR/slot GO keys.
+All source observations retained with mutually exclusive availability reasons.
+NFL windows are snap-to-throw; Combine windows are entire recorded drills.
+Frames may not include physiological movement start in either setting.
+No Combine–NFL correlations, trait comparisons or prediction models fitted.
+
+COVERAGE
+ domain    definition  total_observations  total_players  observed  observed_players  median_reps  players_ge2  players_ge10  players_ge10_games5  median_gain_mps  negative_gain_fraction  large_heading_change_fraction  slowdown_fraction
+combine clock_earlier                 105             98       102                95          1.0            7             0                    0           4.1741                  0.0000                         0.0000             0.0000
+combine   clock_later                 105             98       102                95          1.0            7             0                    0           3.7030                  0.0000                         0.0000             0.0000
+combine    onset_0_75                 105             98        83                77          1.0            6             0                    0           4.1478                  0.0000                         0.0000             0.0000
+combine    onset_1_25                 105             98       104                97          1.0            7             0                    0           3.7672                  0.0000                         0.0000             0.0000
+combine       primary                 105             98       102                95          1.0            7             0                    0           3.9513                  0.0000                         0.0000             0.0000
+combine     raw_speed                 105             98       104                97          1.0            7             0                    0           3.9599                  0.0000                         0.0000             0.0000
+combine      smooth_5                 105             98        97                91          1.0            6             0                    0           4.0028                  0.0000                         0.0000             0.0000
+    nfl clock_earlier                6673             81      4962                80         40.0           78            67                   66           3.3312                  0.0016                         0.0212             0.0004
+    nfl   clock_later                6673             81      4397                80         36.5           77            63                   63           2.6961                  0.0077                         0.0155             0.0002
+    nfl    onset_0_75                6673             81      4844                80         39.5           78            66                   65           3.2194                  0.0021                         0.0221             0.0000
+    nfl    onset_1_25                6673             81      4532                80         36.5           77            63                   63           2.8259                  0.0064                         0.0161             0.0004
+    nfl       primary                6673             81      4710                80         38.5           77            65                   65           3.0085                  0.0042                         0.0197             0.0004
+    nfl     raw_speed                6673             81      4964                80         40.0           78            67                   66           2.9887                  0.0044                         0.0195             0.0004
+    nfl      smooth_5                6673             81      4414                80         36.5           77            63                   63           3.0539                  0.0032                         0.0202             0.0002
+
+PRIMARY EXCLUSION REASONS
+domain   analysis_status                
+combine  left_censored_already_moving          3
+         observed                            102
+nfl      insufficient_post_onset_window      589
+         insufficient_smoothing_support      252
+         left_censored_already_moving        382
+         motion_status_unknown                 1
+         nonunique_or_missing_snap_throw     739
+         observed                           4710
+
+Matched primary players: 69; routes: 3944.
+Matched players with >=10 NFL routes and >=5 games: 56.
+Matched players with official 10-yard split, 40, height and weight: 63.
+
+REPEATABILITY
+Combine: first two valid chronological attempts. Very few repeat receivers.
+NFL: alternate chronologically ordered games; average route gains within each game,
+then average equally over games in each half. Require >=3 games and >=5 routes in
+each half. Rookie-only is a sensitivity, not an independent replication.
+2000 paired receiver bootstrap samples; Spearman ranks recomputed. ICC(A,1)
+measures absolute agreement between the two attempts / two game-half averages.
+NFL ICC does not describe one-route reliability; no Spearman-Brown extrapolation.
+Unadjusted comparisons retain route/context mix, season and developmental effects.
+Source agreement code: existing tested wr_go_speed_benchmark.pair_statistics.
+     scope    definition  players     rho  rho_low  rho_high  icc_absolute  icc_low  icc_high  median_absolute_difference_mps
+   combine clock_earlier        7  0.3571  -0.6471    0.9608        0.1791  -0.4771    0.6099                          0.1433
+   combine   clock_later        7 -0.2143  -1.0000    1.0000       -0.0280  -1.0238    0.7348                          0.1032
+   combine    onset_0_75        6  0.5429  -0.6364    1.0000        0.2704  -0.6472    0.7819                          0.0988
+   combine    onset_1_25        7  0.0357  -1.0000    0.6471        0.0905  -1.0376    0.6989                          0.1101
+   combine       primary        7  0.1071  -1.0000    0.7500       -0.0173  -1.0420    0.6394                          0.1260
+   combine     raw_speed        7  0.0357  -1.0000    0.6471       -0.0676  -1.1232    0.6436                          0.1319
+   combine      smooth_5        6  0.4286  -1.0000    1.0000        0.3310  -0.9117    0.7771                          0.0990
+       nfl clock_earlier       65  0.2636  -0.0068    0.5041        0.1829  -0.0548    0.5332                          0.1446
+       nfl   clock_later       63  0.3416   0.0459    0.6017        0.1764  -0.0905    0.6633                          0.1188
+       nfl    onset_0_75       64  0.3142   0.0310    0.5689        0.2053  -0.0526    0.5954                          0.1291
+       nfl    onset_1_25       63  0.3172   0.0228    0.5653        0.1393  -0.1166    0.6087                          0.1265
+       nfl       primary       64  0.3561   0.0810    0.6124        0.1596  -0.0888    0.6351                          0.1252
+       nfl     raw_speed       65  0.2524  -0.0213    0.5058        0.1450  -0.1079    0.5509                          0.1461
+       nfl      smooth_5       63  0.3435   0.0477    0.5960        0.1970  -0.0743    0.6658                          0.1103
+nfl_rookie clock_earlier       55  0.4095   0.1306    0.6479        0.3990   0.0756    0.6750                          0.1532
+nfl_rookie   clock_later       52  0.4998   0.2046    0.7229        0.5266   0.1312    0.8037                          0.1632
+nfl_rookie    onset_0_75       53  0.5164   0.2555    0.7232        0.4971   0.1682    0.7492                          0.1478
+nfl_rookie    onset_1_25       52  0.4650   0.1680    0.6976        0.4821   0.0792    0.7798                          0.1491
+nfl_rookie       primary       53  0.4944   0.2212    0.7073        0.4564   0.0723    0.7797                          0.1342
+nfl_rookie     raw_speed       55  0.4120   0.1344    0.6460        0.4396   0.0638    0.7268                          0.1558
+nfl_rookie      smooth_5       52  0.4882   0.2014    0.7048        0.5213   0.1358    0.8070                          0.1249
+
+INFLUENCE CHECK: REMOVE ONE RECEIVER AT A TIME FROM THE PRIMARY PAIRS
+            min_icc  max_icc  min_rho  max_rho
+scope                                         
+combine     -0.2989   0.2896  -0.3143   0.3714
+nfl          0.1148   0.3469   0.3278   0.4126
+nfl_rookie   0.3580   0.5591   0.4663   0.5607
+These are diagnostics, not alternative samples selected for favorable agreement.
+
+PRESPECIFIED SENSITIVITIES
+Shift both clock endpoints by +/-0.1 s; onset threshold 0.75/1.25 m/s;
+use raw speed / centered 5-sample mean. Sustain duration remains 0.2 s.
+Report coverage changes separately from paired-recording values and fixed-route
+player medians. NFL medians require >=10 paired routes; Combine medians require >=1.
+These checks do not select the definition or supply extra outcome tests.
+ domain    definition  paired_observations  lost_observations  gained_observations  median_delta_mps  median_absolute_delta_mps  p90_absolute_delta_mps  players  fixed_sample_player_rank_rho  median_absolute_player_delta_mps
+combine clock_earlier                  102                  0                    0            0.1982                     0.1982                  0.2791       95                        0.9596                            0.1980
+combine   clock_later                  102                  0                    0           -0.2394                     0.2394                  0.3057       95                        0.9625                            0.2393
+combine    onset_0_75                   83                 19                    0            0.1847                     0.1847                  0.2687       77                        0.9648                            0.1839
+combine    onset_1_25                  102                  0                    2           -0.1831                     0.1831                  0.2241       95                        0.9821                            0.1824
+combine     raw_speed                  102                  0                    2           -0.0036                     0.0072                  0.0203       95                        0.9969                            0.0073
+combine      smooth_5                   97                  5                    0            0.0314                     0.0314                  0.1450       91                        0.9417                            0.0363
+    nfl clock_earlier                 4710                  0                  252            0.3329                     0.3331                  0.4590       65                        0.9526                            0.3222
+    nfl   clock_later                 4397                313                    0           -0.3290                     0.3292                  0.4481       63                        0.9514                            0.3164
+    nfl    onset_0_75                 4661                 49                  183            0.2171                     0.2173                  0.3043       64                        0.9821                            0.2018
+    nfl    onset_1_25                 4508                202                   24           -0.1948                     0.1952                  0.2722       63                        0.9773                            0.1819
+    nfl     raw_speed                 4710                  0                  254           -0.0180                     0.0230                  0.0609       65                        0.9859                            0.0186
+    nfl      smooth_5                 4414                296                    0            0.0390                     0.0405                  0.0960       63                        0.9853                            0.0364
+
+FRESH TRACKING REVIEW
+24 examples, 12 per domain; exclude prior GO benchmark gallery examples.
+Stratified by year and availability, selected with fixed seeds, not feature values.
+Raw paths/speed appear before overlays. Visual ranges estimate a raw sustained
+1 m/s crossing, not physiological movement onset. Phase notes identify recording-
+edge starts, curved paths and incomplete windows. Same-source review is not independent
+film validation and this stratified packet cannot estimate population accuracy.
+Ranges were recorded before overlays and remain unchanged afterward. Example 7
+was visually estimated too early; its overlay supports a crossing around 0.5 s.
+This illustrates annotation uncertainty; no timing-accuracy claim is made.
+ example                                                    uid  domain  nfl_id       display_name  season  visual_onset_low_s  visual_onset_high_s                  phase_judgment                                                                                                                                visual_notes  overlay_reviewed                                                                                                                                                overlay_notes
+       1     combine:55934:2023:6414e5fde3d8e72dcdc8d466-2023:1 combine   55934          Tank Dell    2023                0.45                 0.65                      clear_ramp                                                 Near-stationary initial samples, sustained acceleration, approximately straight early path.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       2 combine:58449:2025:20250301100800_1740875718456_000:11 combine   58449     Dominic Lovett    2025                0.05                 0.25 moving_below_threshold_at_start                             Speed is already rising at recording start; the threshold crossing is visible but actual movement onset is not.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       3                              nfl:2023091011:4096:56075     nfl   56075    Demario Douglas    2023                0.45                 0.65                      clear_ramp                                                                         Near-stationary start and smooth acceleration; mild path curvature.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       4                               nfl:2023121602:453:55928     nfl   55928        Marvin Mims    2023                0.55                 0.75             curved_release_path                                             Initially stationary; marked curvature develops during early running, unlike a straight sprint.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       5     combine:55939:2023:6414e684e3d8e72dcdcb4f7b-2023:2 combine   55939     Cedric Tillman    2023                0.15                 0.35 moving_below_threshold_at_start                           Nonzero speed at recording start and a continuous ramp; actual launch precedes or is close to the recording edge.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       6                              nfl:2024091200:1260:57154     nfl   57154       Keon Coleman    2024                0.45                 0.65             curved_release_path                                                                  Sustained acceleration after near-rest; the path bends through the launch.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+       7     combine:55928:2023:6414e684e3d8e72dcdcb4f50-2023:1 combine   55928        Marvin Mims    2023                0.15                 0.35 moving_below_threshold_at_start                                                                   Nonzero speed at the recording edge; approximately straight acceleration.              True Raw onset interval was estimated too early; overlay and reinspection of the curve support a threshold crossing around 0.5 s. Original raw interval retained.
+       8                              nfl:2024122911:3502:57304     nfl   57304   Malik Washington    2024                0.25                 0.45               short_observation                                                              Already moving below threshold at snap; throw around 1.6 s limits observation.              True                                                                The required feature endpoint occurs after the throw; unavailable measurement is appropriate.
+       9                              nfl:2023110502:3208:55884     nfl   55884 Jaxon Smith-Njigba    2023                0.35                 0.55             curved_release_path                                                                       A coherent acceleration ramp follows near-rest; path turns gradually.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      10     combine:56238:2023:6414e5fde3d8e72dcdc8d48b-2023:2 combine   56238    Jadon Haselwood    2023                0.15                 0.35 moving_below_threshold_at_start                                               Speed is nonzero at the recording edge; the crossing is visible but the earlier start is not.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      11                              nfl:2025112400:2551:57606     nfl   57606        Jalen Coker    2025                0.25                 0.45               short_observation                                      Speed peaks and falls before a throw around 1.7 s; full delayed measurement window is unlikely to fit.              True                                                                The required feature endpoint occurs after the throw; unavailable measurement is appropriate.
+      12 combine:58275:2025:20250301100800_1740875842632_000:11 combine   58275       Isaac TeSlaa    2025                0.05                 0.25 moving_below_threshold_at_start                                   Appreciable speed at recording start; a near-edge threshold crossing rather than an observed full launch.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      13                              nfl:2025111700:3842:58313     nfl   58313    Dont'e Thornton    2025                0.30                 0.50                      clear_ramp                                           Sustained acceleration on a nearly straight path; throw near 2.1 s leaves little endpoint margin.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      14                               nfl:2024103100:590:56070     nfl   56070  Xavier Hutchinson    2024                0.25                 0.45                      clear_ramp                                                             Acceleration begins near snap; modest path curvature and a later speed plateau.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      15                              nfl:2023120304:3367:56056     nfl   56056        Trey Palmer    2023                0.35                 0.55                      clear_ramp                                                        Starts near rest and accelerates strongly; broad path bend after the initial launch.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      16  combine:57660:2024:20240302100700_1709415568520_000:1 combine   57660 Lideatrick Griffin    2024                0.15                 0.35 moving_below_threshold_at_start                                                                     Nonzero speed at the recording edge and smooth subsequent acceleration.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      17 combine:58751:2025:20250301100700_1740866403726_000:11 combine   58751    Ja'Corey Brooks    2025                0.00                 0.15  near_threshold_at_record_start                          Already moving at approximately 1 m/s at the first sample; threshold/onset classification may depend on smoothing.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      18                              nfl:2025121408:3018:57223     nfl   57223      Troy Franklin    2025                0.30                 0.50                      clear_ramp                                                             Near-stationary start and sustained acceleration along an almost straight path.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      19  combine:57302:2024:20240302100700_1709415584445_000:1 combine   57302   Jha'Quan Jackson    2024                0.15                 0.35 moving_below_threshold_at_start                                                         Moving at the recording edge; visible threshold crossing follows shortly afterward.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      20     combine:55938:2023:6414e5fde3d8e72dcdc8d481-2023:1 combine   55938        Jalin Hyatt    2023                0.25                 0.45          near_record_start_ramp                                        Small nonzero initial speed followed by steady acceleration; exact physiological onset is uncertain.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      21 combine:58493:2025:20250301100700_1740866498334_000:10 combine   58493    Traeshon Holden    2025                 NaN                  NaN      left_censored_then_restart Starts around 2 m/s, slows to near zero, then launches again after roughly 2 s. A later restart should not replace the missing first start.              True                                                                        The start is left-censored; the later clear restart is intentionally not substituted.
+      22  combine:57152:2024:20240302100800_1709424148425_000:1 combine   57152     Ricky Pearsall    2024                0.00                 0.15  near_threshold_at_record_start                                                   Speed is already near 1 m/s at the recording edge; smoothed onset could be left-censored.              True                             The initial smoothed speed is already at threshold; left-censoring is conservative despite a raw value just below the threshold.
+      23                              nfl:2025122104:3094:59278     nfl   59278        Isaiah Bond    2025                0.50                 0.70           hesitation_before_run                                     Early rise to roughly 0.8 m/s, a brief flat section, then sustained acceleration and a large path bend.              True                         Observed threshold crossing/window is consistent with the plotted speed curve; physiological onset is not independently established.
+      24                               nfl:2023091700:111:55915     nfl   55915        Jayden Reed    2023                 NaN                  NaN       left_censored_fast_motion                                                            Already near 6.6 m/s at snap; no launch is observed, despite later acceleration.              True                                                                                    Fast movement is already underway at snap; left-censoring is appropriate.
+
+DECISION PRINCIPLE
+Advance only with credible comparable phases, repetition that distinguishes player
+differences, and reasonable stability to the prespecified choices. Wide intervals
+mean uncertainty, not established absence of a trait. Coverage alone is not validation.
+Do not tune timing or exclude examples to improve a transfer association.
+
+REPRODUCE
+MPLCONFIGDIR=/tmp/wr-burst-mpl .venv/bin/python exploratory_scripts/wr_go_early_burst_audit.py --bootstrap 2000
+Use --reuse-extraction to rerun summaries without scanning raw tracking again.

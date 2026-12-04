@@ -1,0 +1,7 @@
+{
+  "definition": "local_heading_v1_no_brake_required",
+  "review_rows": 64,
+  "review_complete": 1,
+  "modeling_status": "blocked_pending_phase_review_and_reliability",
+  "selection": "one complete positive 30\u2013100 degree candidate per recording; excludes near-stop redirections, reviewed arcs and corrections; provisional"
+}

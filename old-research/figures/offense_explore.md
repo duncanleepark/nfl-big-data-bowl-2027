@@ -10,13 +10,13 @@ Combine coverage includes any tracked drill. NFL coverage counts players with re
 
 ### Wide receivers: speed-out route
 
-![Movement path and speed: A.T. Perry — speed-out route](wr-speed-out-example.png)
+![Movement path and speed: A.T. Perry — speed-out route](../../figures/wr-speed-out-example.png)
 
 **A.T. Perry — speed-out route.** Follow the speed-colored path above, then match A and B to the shaded windows on the speed curve.
 
 **Comparison across players:**
 
-![WR speed-out movement and speed](wr-speed-out.png)
+![WR speed-out movement and speed](../../figures/wr-speed-out.png)
 
 Paths reveal differences in where players turn and how broadly they bend. Speed curves show acceleration and subsequent speed loss. These differences need drill-phase review before linking them to NFL separation.
 

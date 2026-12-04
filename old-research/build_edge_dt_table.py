@@ -12,7 +12,7 @@ What it does
 
 Run:
     pip install -r requirements.txt
-    python build_edge_dt_table.py
+    python old-research/build_edge_dt_table.py
 
 Outputs (created next to this script):
     data/edge_dt_table.csv

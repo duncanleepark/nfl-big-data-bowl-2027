@@ -7,7 +7,7 @@ log1p(seasons_started). Missing combine measurements are retained using the
 same position-mean imputation and missingness indicators as Model A.
 
 Run:
-    python model_b.py
+    python old-research/model_b.py
 
 Outputs:
     data/model_b_coefficients.csv

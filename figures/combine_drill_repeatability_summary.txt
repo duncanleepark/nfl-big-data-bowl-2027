@@ -1,0 +1,244 @@
+COMBINE DRILL REPETITION INVENTORY AND MEASUREMENT SCREEN
+
+A drill is not intrinsically reliable. Agreement belongs to a specified measurement,
+population and pair of repetitions. This is a screening audit, not NFL prediction.
+
+READOUT
+For WRs, GAUNTLET_DRILL and FORTY_YARD_DASH are the two clear priorities.
+Gauntlet central-course speed: 93 pairs; ICC 0.725, 95% interval [0.607, 0.811].
+Within-class centered ICC 0.692; leave-one-out range 0.708-0.754.
+All 93 gauntlet pairs are opposite-direction/mirrored recordings.
+40 central-course speed: 82 pairs; ICC 0.889, 95% interval [0.831, 0.936].
+The gauntlet central crossing is the more distinctive next WR measurement candidate;
+the 40 provides a repeatable baseline/calibration measurement. Neither establishes
+added NFL value beyond conventional testing or a validated catching skill.
+Other WR drill labels have at most 17 repeat receivers after the known alias merge.
+TE gauntlet maximum speed and tracked-40 maximum speed within the other position
+groups also pass this initial screen. Generic DL pass-rush maximum speed passes the
+aggregate rule but has a low 2024 class ICC (~0.21); do not promote it as stable.
+Exact duplicate trace pairs across the screened measurements: 0.
+
+TRACKING REVIEW OBSERVATIONS
+Six fixed WR receiver examples, two repetitions each, were inspected across the
+three classes and two drills. Gauntlet central y gates select the approximately
+straight crossing between the initial setup turn and terminal slowdown in these
+examples. Mirrored paths are evident. The measurement does not identify catches.
+40 paths cover the common x gates; Jacob Cowing has visibly different early speed
+profiles across reps, illustrating why recording-start clocks are not interchangeable
+with fixed course positions. No recording is excluded based on that discrepancy.
+These 12 paths are illustrative tracking review, not independent film validation.
+
+WR RESULTS
+position           drill                   metric  pairs    icc    low   high  within_year_icc  within_year_low  within_year_high    rho  median_absolute_difference  mean_second_minus_first  leave_one_out_low  leave_one_out_high  same_direction_pairs  opposite_direction_pairs  other_direction_pairs  identical_trace_pairs        classes  passes_screen  minimum_class_icc_n_ge10  class_stability_caution
+      WR FORTY_YARD_DASH central_course_speed_mps     82 0.8893 0.8308 0.9363           0.8777           0.8026            0.9272 0.8974                      0.0463                  -0.0070             0.8831              0.9089                    82                         0                      0                      0 2023,2024,2025           True                    0.6598                    False
+      WR FORTY_YARD_DASH        maximum_speed_mps     82 0.8836 0.8174 0.9290           0.8831           0.8120            0.9270 0.8697                      0.0741                  -0.0341             0.8739              0.8974                    82                         0                      0                      0 2023,2024,2025           True                    0.7926                    False
+      WR  GAUNTLET_DRILL central_course_speed_mps     93 0.7253 0.6068 0.8106           0.6922           0.5526            0.7785 0.7047                      0.1750                   0.0395             0.7084              0.7539                     0                        93                      0                      0 2023,2024,2025           True                    0.6080                    False
+      WR  GAUNTLET_DRILL        maximum_speed_mps     93 0.6232 0.4728 0.7364           0.5934           0.4230            0.7083 0.5948                      0.1727                  -0.0259             0.5996              0.6496                     0                        93                      0                      0 2023,2024,2025           True                    0.4393                     True
+
+WR RECORDING INVENTORY
+position                   drill  recordings  players  repeat_players  valid_recordings  valid_repeat_players          years                         raw_aliases
+      WR          GAUNTLET_DRILL         200      107              93               200                    93 2023,2024,2025                      GAUNTLET_DRILL
+      WR         FORTY_YARD_DASH         176       94              82               176                    82 2023,2024,2025                     FORTY_YARD_DASH
+      WR    SPEED_OUT_ROUTE_LEFT         124      107              17               124                    17 2023,2024,2025 SPEED_OUT_LEFT,SPEED_OUT_ROUTE_LEFT
+      WR POST_CORNER_ROUTE_RIGHT         111       96              15               111                    15 2023,2024,2025             POST_CORNER_ROUTE_RIGHT
+      WR     RED_ZONE_FADE_RIGHT         112       98              13               112                    13 2023,2024,2025                 RED_ZONE_FADE_RIGHT
+      WR    COMEBACK_ROUTE_RIGHT         110       98              12               110                    12 2023,2024,2025                COMEBACK_ROUTE_RIGHT
+      WR  POST_CORNER_ROUTE_LEFT          80       70              10                80                    10      2023,2024              POST_CORNER_ROUTE_LEFT
+      WR   SLOT_SAIL_ROUTE_RIGHT         106       98               8               106                     8 2023,2024,2025               SLOT_SAIL_ROUTE_RIGHT
+      WR       DAGGER_ROUTE_LEFT         115      107               8               115                     8 2023,2024,2025                   DAGGER_ROUTE_LEFT
+      WR        CURL_ROUTE_RIGHT         110      103               7               110                     7 2023,2024,2025                    CURL_ROUTE_RIGHT
+      WR          GO_ROUTE_RIGHT         105       98               7               105                     7 2023,2024,2025                      GO_ROUTE_RIGHT
+      WR       CIRCUS_ROUTE_LEFT          43       37               6                43                     6           2025                   CIRCUS_ROUTE_LEFT
+      WR           SHORT_SHUTTLE          36       29               6                36                     6 2023,2024,2025                       SHORT_SHUTTLE
+      WR        THREE_CONE_DRILL          30       24               5                30                     5 2023,2024,2025                    THREE_CONE_DRILL
+      WR        SLANT_ROUTE_LEFT         110      107               3               110                     3 2023,2024,2025                    SLANT_ROUTE_LEFT
+      WR  SLOT_STRIKE_ROUTE_LEFT         102      101               1               102                     1 2023,2024,2025              SLOT_STRIKE_ROUTE_LEFT
+      WR    OVER_SHOULDER_ADJUST         101      100               1               101                     1 2023,2024,2025                OVER_SHOULDER_ADJUST
+
+ALL POSITION GROUPS: DECLARED SCREEN PASSES
+position           drill                   metric  pairs    icc    low   high  within_year_icc  within_year_low  within_year_high    rho  median_absolute_difference  mean_second_minus_first  leave_one_out_low  leave_one_out_high  same_direction_pairs  opposite_direction_pairs  other_direction_pairs  identical_trace_pairs        classes  passes_screen  minimum_class_icc_n_ge10  class_stability_caution
+      DB FORTY_YARD_DASH        maximum_speed_mps     93 0.9187 0.8835 0.9437           0.9113           0.8721            0.9350 0.9118                      0.0620                  -0.0214             0.9130              0.9228                    93                         0                      0                      0 2023,2024,2025           True                    0.8621                    False
+      DL FORTY_YARD_DASH        maximum_speed_mps     84 0.9746 0.9609 0.9836           0.9746           0.9595            0.9831 0.9715                      0.0767                  -0.0292             0.9730              0.9775                    84                         0                      0                      0 2023,2024,2025           True                    0.9689                    False
+      DL PASS_RUSH_DRILL        maximum_speed_mps    106 0.6272 0.4001 0.8088           0.5967           0.3421            0.7859 0.7065                      0.1454                  -0.0925             0.6096              0.7350                     1                         2                    103                      0 2023,2024,2025           True                    0.2124                     True
+      OL FORTY_YARD_DASH        maximum_speed_mps     84 0.9243 0.8853 0.9482           0.9242           0.8819            0.9469 0.9111                      0.0732                   0.0082             0.9185              0.9332                    84                         0                      0                      0 2023,2024,2025           True                    0.8771                    False
+      TE FORTY_YARD_DASH        maximum_speed_mps     32 0.9293 0.8547 0.9629           0.9192           0.8235            0.9551 0.8724                      0.0605                  -0.0062             0.9102              0.9440                    32                         0                      0                      0 2023,2024,2025           True                    0.8848                    False
+      TE  GAUNTLET_DRILL        maximum_speed_mps     40 0.7043 0.5283 0.8196           0.6992           0.5103            0.8063 0.6773                      0.1549                  -0.0278             0.6672              0.7320                     0                        40                      0                      0 2023,2024,2025           True                    0.6471                    False
+      WR FORTY_YARD_DASH central_course_speed_mps     82 0.8893 0.8308 0.9363           0.8777           0.8026            0.9272 0.8974                      0.0463                  -0.0070             0.8831              0.9089                    82                         0                      0                      0 2023,2024,2025           True                    0.6598                    False
+      WR FORTY_YARD_DASH        maximum_speed_mps     82 0.8836 0.8174 0.9290           0.8831           0.8120            0.9270 0.8697                      0.0741                  -0.0341             0.8739              0.8974                    82                         0                      0                      0 2023,2024,2025           True                    0.7926                    False
+      WR  GAUNTLET_DRILL central_course_speed_mps     93 0.7253 0.6068 0.8106           0.6922           0.5526            0.7785 0.7047                      0.1750                   0.0395             0.7084              0.7539                     0                        93                      0                      0 2023,2024,2025           True                    0.6080                    False
+      WR  GAUNTLET_DRILL        maximum_speed_mps     93 0.6232 0.4728 0.7364           0.5934           0.4230            0.7083 0.5948                      0.1727                  -0.0259             0.5996              0.6496                     0                        93                      0                      0 2023,2024,2025           True                    0.4393                     True
+
+ALL SCREENED MEASUREMENTS
+position                                        drill                   metric  pairs    icc     low   high  within_year_icc  within_year_low  within_year_high    rho  median_absolute_difference  mean_second_minus_first  leave_one_out_low  leave_one_out_high  same_direction_pairs  opposite_direction_pairs  other_direction_pairs  identical_trace_pairs        classes  passes_screen  minimum_class_icc_n_ge10  class_stability_caution
+      DB BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION        maximum_speed_mps    119 0.3337  0.2263 0.4305           0.2742           0.1586            0.3734 0.5282                      0.3536                   0.3495             0.3000              0.3431                     6                         0                    113                      0 2023,2024,2025          False                    0.2238                     True
+      DB                              FORTY_YARD_DASH        maximum_speed_mps     93 0.9187  0.8835 0.9437           0.9113           0.8721            0.9350 0.9118                      0.0620                  -0.0214             0.9130              0.9228                    93                         0                      0                      0 2023,2024,2025           True                    0.8621                    False
+      DB                                   LINE_DRILL        maximum_speed_mps     82 0.4868  0.3060 0.6374           0.3932           0.1677            0.5638 0.4895                      0.3511                  -0.0929             0.4690              0.5140                     0                        82                      0                      0      2024,2025          False                    0.3892                     True
+      DL                              FORTY_YARD_DASH        maximum_speed_mps     84 0.9746  0.9609 0.9836           0.9746           0.9595            0.9831 0.9715                      0.0767                  -0.0292             0.9730              0.9775                    84                         0                      0                      0 2023,2024,2025           True                    0.9689                    False
+      DL                              PASS_RUSH_DRILL        maximum_speed_mps    106 0.6272  0.4001 0.8088           0.5967           0.3421            0.7859 0.7065                      0.1454                  -0.0925             0.6096              0.7350                     1                         2                    103                      0 2023,2024,2025           True                    0.2124                     True
+      DL                            SHORT_ZONE_BREAKS        maximum_speed_mps     39 0.3500 -0.0093 0.5758           0.2644          -0.1258            0.4916 0.2215                      0.5253                   0.0895             0.1606              0.3887                     0                         1                     38                      0      2023,2024          False                    0.1301                     True
+      OL                              FORTY_YARD_DASH        maximum_speed_mps     84 0.9243  0.8853 0.9482           0.9242           0.8819            0.9469 0.9111                      0.0732                   0.0082             0.9185              0.9332                    84                         0                      0                      0 2023,2024,2025           True                    0.8771                    False
+      OL                               PASS_RUSH_DROP        maximum_speed_mps    118 0.4003  0.2481 0.5291           0.3548           0.2013            0.4748 0.5749                      0.3345                  -0.3187             0.3617              0.4401                   104                         0                     14                      0 2023,2024,2025          False                    0.1742                     True
+      TE                                 CORNER_ROUTE        maximum_speed_mps     29 0.6175  0.3918 0.7560           0.5161           0.2538            0.6704 0.6079                      0.1961                  -0.1163             0.5630              0.6408                     1                         0                     28                      0      2024,2025          False                    0.4672                     True
+      TE                              FORTY_YARD_DASH        maximum_speed_mps     32 0.9293  0.8547 0.9629           0.9192           0.8235            0.9551 0.8724                      0.0605                  -0.0062             0.9102              0.9440                    32                         0                      0                      0 2023,2024,2025           True                    0.8848                    False
+      TE                               GAUNTLET_DRILL        maximum_speed_mps     40 0.7043  0.5283 0.8196           0.6992           0.5103            0.8063 0.6773                      0.1549                  -0.0278             0.6672              0.7320                     0                        40                      0                      0 2023,2024,2025           True                    0.6471                    False
+      WR                              FORTY_YARD_DASH central_course_speed_mps     82 0.8893  0.8308 0.9363           0.8777           0.8026            0.9272 0.8974                      0.0463                  -0.0070             0.8831              0.9089                    82                         0                      0                      0 2023,2024,2025           True                    0.6598                    False
+      WR                              FORTY_YARD_DASH        maximum_speed_mps     82 0.8836  0.8174 0.9290           0.8831           0.8120            0.9270 0.8697                      0.0741                  -0.0341             0.8739              0.8974                    82                         0                      0                      0 2023,2024,2025           True                    0.7926                    False
+      WR                               GAUNTLET_DRILL central_course_speed_mps     93 0.7253  0.6068 0.8106           0.6922           0.5526            0.7785 0.7047                      0.1750                   0.0395             0.7084              0.7539                     0                        93                      0                      0 2023,2024,2025           True                    0.6080                    False
+      WR                               GAUNTLET_DRILL        maximum_speed_mps     93 0.6232  0.4728 0.7364           0.5934           0.4230            0.7083 0.5948                      0.1727                  -0.0259             0.5996              0.6496                     0                        93                      0                      0 2023,2024,2025           True                    0.4393                     True
+
+WITHIN-CLASS POINT ESTIMATES
+position                                        drill                   metric  draft_year  pairs    icc
+      DB BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION        maximum_speed_mps        2023     34 0.2280
+      DB BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION        maximum_speed_mps        2024     49 0.3335
+      DB BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION        maximum_speed_mps        2025     36 0.2238
+      DB                              FORTY_YARD_DASH        maximum_speed_mps        2023     30 0.8621
+      DB                              FORTY_YARD_DASH        maximum_speed_mps        2024     34 0.9279
+      DB                              FORTY_YARD_DASH        maximum_speed_mps        2025     29 0.9341
+      DB                                   LINE_DRILL        maximum_speed_mps        2024     47 0.4377
+      DB                                   LINE_DRILL        maximum_speed_mps        2025     35 0.3892
+      DL                              FORTY_YARD_DASH        maximum_speed_mps        2023     29 0.9821
+      DL                              FORTY_YARD_DASH        maximum_speed_mps        2024     26 0.9691
+      DL                              FORTY_YARD_DASH        maximum_speed_mps        2025     29 0.9689
+      DL                              PASS_RUSH_DRILL        maximum_speed_mps        2023     32 0.7521
+      DL                              PASS_RUSH_DRILL        maximum_speed_mps        2024     30 0.2124
+      DL                              PASS_RUSH_DRILL        maximum_speed_mps        2025     44 0.8343
+      DL                            SHORT_ZONE_BREAKS        maximum_speed_mps        2023     22 0.1301
+      DL                            SHORT_ZONE_BREAKS        maximum_speed_mps        2024     17 0.4245
+      OL                              FORTY_YARD_DASH        maximum_speed_mps        2023     26 0.9676
+      OL                              FORTY_YARD_DASH        maximum_speed_mps        2024     33 0.8771
+      OL                              FORTY_YARD_DASH        maximum_speed_mps        2025     25 0.9102
+      OL                               PASS_RUSH_DROP        maximum_speed_mps        2023     36 0.4716
+      OL                               PASS_RUSH_DROP        maximum_speed_mps        2024     44 0.4408
+      OL                               PASS_RUSH_DROP        maximum_speed_mps        2025     38 0.1742
+      TE                                 CORNER_ROUTE        maximum_speed_mps        2024     13 0.4672
+      TE                                 CORNER_ROUTE        maximum_speed_mps        2025     16 0.5642
+      TE                              FORTY_YARD_DASH        maximum_speed_mps        2023      9 0.9859
+      TE                              FORTY_YARD_DASH        maximum_speed_mps        2024      9 0.7086
+      TE                              FORTY_YARD_DASH        maximum_speed_mps        2025     14 0.8848
+      TE                               GAUNTLET_DRILL        maximum_speed_mps        2023     11 0.7775
+      TE                               GAUNTLET_DRILL        maximum_speed_mps        2024     13 0.6471
+      TE                               GAUNTLET_DRILL        maximum_speed_mps        2025     16 0.7045
+      WR                              FORTY_YARD_DASH central_course_speed_mps        2023     30 0.9015
+      WR                              FORTY_YARD_DASH central_course_speed_mps        2024     20 0.6598
+      WR                              FORTY_YARD_DASH central_course_speed_mps        2025     32 0.9548
+      WR                              FORTY_YARD_DASH        maximum_speed_mps        2023     30 0.8684
+      WR                              FORTY_YARD_DASH        maximum_speed_mps        2024     20 0.7926
+      WR                              FORTY_YARD_DASH        maximum_speed_mps        2025     32 0.9307
+      WR                               GAUNTLET_DRILL central_course_speed_mps        2023     32 0.6080
+      WR                               GAUNTLET_DRILL central_course_speed_mps        2024     27 0.7606
+      WR                               GAUNTLET_DRILL central_course_speed_mps        2025     34 0.7165
+      WR                               GAUNTLET_DRILL        maximum_speed_mps        2023     32 0.5876
+      WR                               GAUNTLET_DRILL        maximum_speed_mps        2024     27 0.4393
+      WR                               GAUNTLET_DRILL        maximum_speed_mps        2025     34 0.7113
+
+ALL RAW RECORDING COUNTS
+position                                        drill  recordings  players  repeat_players  valid_recordings  valid_repeat_players          years                                  raw_aliases
+      DB BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION         241      122             119               241                   119 2023,2024,2025 BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION
+      DB                              FORTY_YARD_DASH         195      102              93               195                    93 2023,2024,2025                              FORTY_YARD_DASH
+      DB                                   LINE_DRILL         167       85              82               167                    82      2024,2025                                   LINE_DRILL
+      DB                                         LINE          50       33              17                50                    17           2023                                         LINE
+      DB                                SHORT_SHUTTLE          36       28               8                36                     8 2023,2024,2025                                SHORT_SHUTTLE
+      DB                             THREE_CONE_DRILL          31       24               7                31                     7 2023,2024,2025                             THREE_CONE_DRILL
+      DB                               GAUNTLET_DRILL         123      119               4               123                     4 2023,2024,2025                               GAUNTLET_DRILL
+      DB                                    BOX_DRILL         125      122               3               125                     3 2023,2024,2025                                    BOX_DRILL
+      DB                                      W_DRILL         124      121               3               124                     3 2023,2024,2025                                      W_DRILL
+      DB       BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL         124      122               2               124                     2 2023,2024,2025       BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL
+      DB                         TERYL_AUSTIN_DRILL_1         103      101               2               103                     2 2023,2024,2025                         TERYL_AUSTIN_DRILL_1
+      DB                         TERYL_AUSTIN_DRILL_2         113      111               2               113                     2 2023,2024,2025                         TERYL_AUSTIN_DRILL_2
+      DL                              PASS_RUSH_DRILL         225      118             106               225                   106 2023,2024,2025                              PASS_RUSH_DRILL
+      DL                              FORTY_YARD_DASH         177       93              84               177                    84 2023,2024,2025                              FORTY_YARD_DASH
+      DL                            SHORT_ZONE_BREAKS         119       40              39               119                    39      2023,2024                            SHORT_ZONE_BREAKS
+      DL                             THREE_CONE_DRILL          60       45              12                60                    12 2023,2024,2025                             THREE_CONE_DRILL
+      DL                           RUN_THE_HOOP_DRILL         119      109              10               119                    10 2023,2024,2025                           RUN_THE_HOOP_DRILL
+      DL                                SHORT_SHUTTLE          44       38               4                44                     4 2023,2024,2025                                SHORT_SHUTTLE
+      DL                         BACK_PEDAL_AND_REACT          62       59               3                62                     3 2023,2024,2025                         BACK_PEDAL_AND_REACT
+      DL                           BODY_CONTROL_DRILL         113      111               2               113                     2 2023,2024,2025                           BODY_CONTROL_DRILL
+      DL                           RUN_AND_CLUB_DRILL         113      112               1               113                     1 2023,2024,2025                           RUN_AND_CLUB_DRILL
+      DL                       FOUR_BAG_AGILITY_DRILL         112      112               0               112                     0 2023,2024,2025                       FOUR_BAG_AGILITY_DRILL
+      DL                       FOUR_BAG_SHUFFLE_DRILL           3        3               0                 3                     0           2023                       FOUR_BAG_SHUFFLE_DRILL
+      DL  FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION         112      112               0               112                     0 2023,2024,2025  FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION
+      DL                  SHORT_ZONE_BREAK_FLAT_WHEEL          20       20               0                20                     0           2025                  SHORT_ZONE_BREAK_FLAT_WHEEL
+      DL                     SHORT_ZONE_BREAK_FORWARD          20       20               0                20                     0           2025                     SHORT_ZONE_BREAK_FORWARD
+      DL                      SHORT_ZONE_BREAK_INSIDE          18       18               0                18                     0           2025                      SHORT_ZONE_BREAK_INSIDE
+      DL                 SHUFFLE_SPRINT_AND_COD_DRILL           4        4               0                 4                     0           2023                 SHUFFLE_SPRINT_AND_COD_DRILL
+      DL                                   WAVE_DRILL           4        4               0                 4                     0           2023                                   WAVE_DRILL
+      OL                               PASS_RUSH_DROP         239      120             118               239                   118 2023,2024,2025                               PASS_RUSH_DROP
+      OL                              FORTY_YARD_DASH         179       95              84               179                    84 2023,2024,2025                              FORTY_YARD_DASH
+      OL                                SHORT_SHUTTLE          70       54              13                70                    13 2023,2024,2025                                SHORT_SHUTTLE
+      OL                             THREE_CONE_DRILL          55       48               7                55                     7 2023,2024,2025                             THREE_CONE_DRILL
+      OL                                 SCREEN_DRILL         120      119               1               120                     1 2023,2024,2025                                 SCREEN_DRILL
+      OL       FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE         120      120               0               120                     0 2023,2024,2025       FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE
+      OL           OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT          98       98               0                98                     0 2023,2024,2025           OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT
+      OL               OL_PULL_DRILL_FOLD_BLOCK_RIGHT         119      119               0               119                     0 2023,2024,2025               OL_PULL_DRILL_FOLD_BLOCK_RIGHT
+      OL                OL_PULL_DRILL_LONG_PULL_RIGHT          93       93               0                93                     0 2023,2024,2025                OL_PULL_DRILL_LONG_PULL_RIGHT
+      OL                        PASS_PRO-MIRROR_DRILL          84       84               0                84                     0      2024,2025                        PASS_PRO-MIRROR_DRILL
+      OL                        PASS_PRO_MIRROR_DRILL          37       37               0                37                     0           2023                        PASS_PRO_MIRROR_DRILL
+      TE                               GAUNTLET_DRILL          81       41              40                81                    40 2023,2024,2025                               GAUNTLET_DRILL
+      TE                              FORTY_YARD_DASH          66       34              32                66                    32 2023,2024,2025                              FORTY_YARD_DASH
+      TE                                 CORNER_ROUTE          61       30              29                61                    29 2023,2024,2025                                 CORNER_ROUTE
+      TE                                SHORT_SHUTTLE          37       21              11                37                    11 2023,2024,2025                                SHORT_SHUTTLE
+      TE                          END_ZONE_FADE_RIGHT          35       28               7                35                     7      2024,2025                          END_ZONE_FADE_RIGHT
+      TE                             THREE_CONE_DRILL          27       19               7                27                     7 2023,2024,2025                             THREE_CONE_DRILL
+      TE                             WHEEL_ROUTE_LEFT          45       40               5                45                     5 2023,2024,2025                             WHEEL_ROUTE_LEFT
+      TE                             HOOK_ROUTE_RIGHT          45       41               4                45                     4 2023,2024,2025                             HOOK_ROUTE_RIGHT
+      TE                         OVER_SHOULDER_ADJUST          34       30               4                34                     4      2024,2025                         OVER_SHOULDER_ADJUST
+      TE                                IN_ROUTE_LEFT          43       40               3                43                     3 2023,2024,2025                                IN_ROUTE_LEFT
+      TE                              BLOCK_EXPLOSION          40       39               1                40                     1 2023,2024,2025                              BLOCK_EXPLOSION
+      TE                              FLAT_ROUTE_LEFT          42       42               0                42                     0 2023,2024,2025                              FLAT_ROUTE_LEFT
+      TE                     OVER_THE_SHOULDER_ADJUST          12       12               0                12                     0           2023                     OVER_THE_SHOULDER_ADJUST
+      WR                               GAUNTLET_DRILL         200      107              93               200                    93 2023,2024,2025                               GAUNTLET_DRILL
+      WR                              FORTY_YARD_DASH         176       94              82               176                    82 2023,2024,2025                              FORTY_YARD_DASH
+      WR                         SPEED_OUT_ROUTE_LEFT         124      107              17               124                    17 2023,2024,2025          SPEED_OUT_LEFT,SPEED_OUT_ROUTE_LEFT
+      WR                      POST_CORNER_ROUTE_RIGHT         111       96              15               111                    15 2023,2024,2025                      POST_CORNER_ROUTE_RIGHT
+      WR                          RED_ZONE_FADE_RIGHT         112       98              13               112                    13 2023,2024,2025                          RED_ZONE_FADE_RIGHT
+      WR                         COMEBACK_ROUTE_RIGHT         110       98              12               110                    12 2023,2024,2025                         COMEBACK_ROUTE_RIGHT
+      WR                       POST_CORNER_ROUTE_LEFT          80       70              10                80                    10      2023,2024                       POST_CORNER_ROUTE_LEFT
+      WR                            DAGGER_ROUTE_LEFT         115      107               8               115                     8 2023,2024,2025                            DAGGER_ROUTE_LEFT
+      WR                        SLOT_SAIL_ROUTE_RIGHT         106       98               8               106                     8 2023,2024,2025                        SLOT_SAIL_ROUTE_RIGHT
+      WR                             CURL_ROUTE_RIGHT         110      103               7               110                     7 2023,2024,2025                             CURL_ROUTE_RIGHT
+      WR                               GO_ROUTE_RIGHT         105       98               7               105                     7 2023,2024,2025                               GO_ROUTE_RIGHT
+      WR                            CIRCUS_ROUTE_LEFT          43       37               6                43                     6           2025                            CIRCUS_ROUTE_LEFT
+      WR                                SHORT_SHUTTLE          36       29               6                36                     6 2023,2024,2025                                SHORT_SHUTTLE
+      WR                             THREE_CONE_DRILL          30       24               5                30                     5 2023,2024,2025                             THREE_CONE_DRILL
+      WR                             SLANT_ROUTE_LEFT         110      107               3               110                     3 2023,2024,2025                             SLANT_ROUTE_LEFT
+      WR                         OVER_SHOULDER_ADJUST         101      100               1               101                     1 2023,2024,2025                         OVER_SHOULDER_ADJUST
+      WR                       SLOT_STRIKE_ROUTE_LEFT         102      101               1               102                     1 2023,2024,2025                       SLOT_STRIKE_ROUTE_LEFT
+
+METHODS AND LIMITS
+Player entities from supplied Combine tracking, joined to Combine-position roster.
+Within each position/drill, a recording is nfl_id/draft_year/event_id/attempt.
+Only known WR SPEED_OUT_LEFT alias is merged into SPEED_OUT_ROUTE_LEFT. Other
+similar labels, notably DB LINE/LINE_DRILL, remain distinct pending phase review.
+Finite x/y/nonnegative speed and regular 0.1 s timestamps; at least five samples.
+Generic prespecified metric: maximum centered three-sample mean speed, m/s.
+It describes a whole recording and is not an isolated football phase or capacity.
+Additional WR phase candidates fixed from coordinate inventory before reliability:
+40: progress speed over x=20->40 source yards; gauntlet: y=10->40 or 40->10 yards.
+Both use linearly interpolated gate times, full brackets, and no reverse step >0.5
+source yards inside the scored segment. Speed is course distance / segment time.
+These fixed course positions are not official timing gates; tag offsets and course
+geometry remain possible influences. Central gauntlet speed does not measure hands.
+First two valid chronological recordings per receiver; no best-attempt selection.
+Metrics are screened only at >=20 independent receiver pairs. Inventory includes all.
+2000 paired receiver bootstraps within draft class; absolute-agreement ICC(A,1).
+Year-centered sensitivity subtracts each class paired grand mean from both attempts.
+Year-wise point estimates, leave-one-receiver-out range, paired differences and
+direction differences are exported. Same-direction <=30 degrees, opposite >=150.
+Exact trace fingerprints compare elapsed times, x/y and raw speed across recordings.
+Mirrored reps are cross-direction agreement, not same-side test-retest reliability.
+Working prioritization rule: >=30 pairs, ICC>=0.6, lower interval>=0.3, centered
+ICC>=0.5, leave-one-out minimum>=0.5. This is a declared triage rule, not a universal
+psychometric standard or independent confirmation of selected metrics. Screen passes
+are additionally flagged when a class with >=10 pairs has ICC<0.5; this is a
+heterogeneity warning, reported separately from the declared aggregate rule.
+across many drills require fresh measurement validation before a claim or ranking.
+No positions are pooled for ICC; between-position differences must not inflate it.
+Pairs are taken from the same Combine session; day-to-day stability is unmeasured.
+No NFL outcomes, cross-domain association or incremental predictive benefit tested.
+Twelve fixed WR tracking paths/speed curves (two reps in each class/drill) support
+course review, not independent film/ball-event validation. Generic metrics for other
+positions remain unreviewed and must not be promoted as position-specific skills.
+
+REPRODUCE
+MPLCONFIGDIR=/tmp/wr-drill-mpl .venv/bin/python exploratory_scripts/combine_drill_repeatability.py --bootstrap 2000
+Use --reuse-extraction to avoid rereading tracks.

@@ -5,4 +5,13 @@ figures/model_a_coefficients.png
 figures/model_b_coefficients.png
 figures/trait_by_round_heatmap.png
 exploratory_scripts/defense_rookie_scores.csv
+# Preserve the same generated-data policy after archiving older experiments.
+old-research/data/*.csv
+old-research/exploratory_scripts/defense_rookie_scores.csv
+old-research/figures/model_a_coefficients.png
+old-research/figures/model_b_coefficients.png
+old-research/figures/trait_by_round_heatmap.png
 .DS_Store
+
+__pycache__/
+*.pyc
